@@ -1,13 +1,12 @@
 services:
   # -------------------------------------------------------------
-  # Backend Web Service (Laravel 13 Docker Headless API - Free Tier)
-  # Pair with a free external MySQL-compatible DB (e.g., TiDB Cloud Starter)
-  # while the frontend is hosted free on Vercel (https://thikana-demo.vercel.app).
+  # Unified Web Service (Laravel 13 API + Built React SPA - Free Tier)
+  # Pair with a free external MySQL-compatible DB (e.g., TiDB Cloud Starter).
+  # Serves both the Thikana frontend pages and /api/v1/* on one origin.
   # -------------------------------------------------------------
   - type: web
     name: thikana-api
     runtime: docker
-    rootDir: backend
     dockerfilePath: Dockerfile
     dockerContext: .
     plan: free
@@ -20,13 +19,13 @@ services:
       - key: APP_DEBUG
         value: "false"
       - key: APP_URL
-        value: https://thikana-api.onrender.com
+        value: https://thikana-api-k2os.onrender.com
       - key: FRONTEND_URL
-        value: https://thikana-demo.vercel.app,https://thikana-web.onrender.com
+        value: https://thikana-api-k2os.onrender.com,https://thikana-demo.vercel.app,https://thikana-web.onrender.com
       - key: FRONTEND_MODE
-        value: backend_only
+        value: auto
       - key: FRONTEND_BACKEND_ONLY
-        value: "true"
+        value: "false"
       - key: APP_KEY
         generateValue: true
       - key: DB_CONNECTION

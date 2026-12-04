@@ -212,7 +212,7 @@ class FrontendGatewayController extends Controller
             $securedHtml = $html;
         }
 
-        $csp = "default-src 'self'; script-src 'self' 'nonce-{$nonce}' 'sha256-7T/FUXIAyHDjFHcW7oz6/ZitXke0/3QU+rwq7K0sytI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; frame-src 'self' https://www.openstreetmap.org; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';";
+        $csp = "default-src 'self'; script-src 'self' 'nonce-{$nonce}' 'sha256-7T/FUXIAyHDjFHcW7oz6/ZitXke0/3QU+rwq7K0sytI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com https:; frame-src 'self' https://www.openstreetmap.org; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';";
 
         return response($securedHtml, 200, [
             'Content-Type' => 'text/html; charset=utf-8',

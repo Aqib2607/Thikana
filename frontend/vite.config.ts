@@ -112,6 +112,8 @@ const isVercelBuild = Boolean(
   process.env["NITRO_PRESET"] === "vercel" ||
   process.env["SERVER_PRESET"] === "vercel",
 );
+const isSpaShellBuild =
+  process.env["TANSTACK_SPA"] === "1" || process.env["TANSTACK_SPA"] === "true";
 const backendProxyTarget = process.env["VITE_BACKEND_URL"] || "http://127.0.0.1:8000";
 
 export default defineConfig({
@@ -120,16 +122,34 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
-    // Disable TanStack prerender on Vercel so @lovable.dev/vite-tanstack-config does not
-    // override Nitro's vercel preset compiled hook (which emits .vercel/output/config.json).
-    prerender: isVercelBuild
-      ? { enabled: false }
+    // Emit a pure SPA shell index.html when TANSTACK_SPA=true so static backends (e.g. Laravel)
+    // can serve index.html as fallback for every client route without SSR hydration mismatches.
+    ...(isSpaShellBuild
+      ? {
+          spa: {
+            enabled: true,
+            prerender: {
+              outputPath: "/index",
+            },
+          },
+          prerender: {
+            enabled: true,
+            crawlLinks: false,
+            autoStaticPathsDiscovery: false,
+          },
+        }
       : {
-          enabled: true,
-          crawlLinks: false,
-          autoStaticPathsDiscovery: false,
-          pages: [{ path: "/" }],
-        },
+          // Disable TanStack prerender on Vercel so @lovable.dev/vite-tanstack-config does not
+          // override Nitro's vercel preset compiled hook (which emits .vercel/output/config.json).
+          prerender: isVercelBuild
+            ? { enabled: false }
+            : {
+                enabled: true,
+                crawlLinks: false,
+                autoStaticPathsDiscovery: false,
+                pages: [{ path: "/" }],
+              },
+        }),
   },
   vite: {
     server: {

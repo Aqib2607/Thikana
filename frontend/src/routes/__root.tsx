@@ -12,13 +12,13 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import "../lib/i18n";
-import { useTranslation } from "react-i18next";
+import appI18n from "../lib/i18n";
+import { I18nextProvider, useTranslation } from "react-i18next";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/auth";
 
 function NotFoundComponent() {
-  const { t } = useTranslation();
+  const { t } = useTranslation(undefined, { i18n: appI18n });
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
@@ -41,7 +41,7 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  const { t } = useTranslation();
+  const { t } = useTranslation(undefined, { i18n: appI18n });
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
@@ -154,7 +154,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const { i18n } = useTranslation();
+  const { i18n } = useTranslation(undefined, { i18n: appI18n });
 
   useEffect(() => {
     const isBn = i18n.language === "bn";
@@ -165,11 +165,13 @@ function RootComponent() {
   }, [i18n.language]);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Outlet />
-      </AuthProvider>
-    </QueryClientProvider>
+    <I18nextProvider i18n={appI18n}>
+      <QueryClientProvider client={queryClient}>
+        <AuthProvider>
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+        </AuthProvider>
+      </QueryClientProvider>
+    </I18nextProvider>
   );
 }
