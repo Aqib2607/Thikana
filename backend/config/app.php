@@ -54,7 +54,8 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
-    'frontend_url' => env('FRONTEND_URL', env('APP_URL', 'http://127.0.0.1:8000')),
+    'frontend_url' => trim((string) (explode(',', (string) env('FRONTEND_URL', env('APP_URL', 'http://127.0.0.1:8000')))[0] ?? ''))
+        ?: env('APP_URL', 'http://127.0.0.1:8000'),
 
     'trusted_proxies' => env('TRUSTED_PROXIES'),
 
