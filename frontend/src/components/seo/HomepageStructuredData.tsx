@@ -31,7 +31,7 @@ export function HomepageStructuredData() {
         "@id": "https://thikana.com.bd/#organization",
         name: "Thikana",
         url: "https://thikana.com.bd/",
-        logo: "https://thikana.com.bd/favicon.ico",
+        logo: "https://thikana.com.bd/logo.png",
         description: t("home.seoDescription"),
         areaServed: {
           "@type": "AdministrativeArea",

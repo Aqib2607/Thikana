@@ -7,12 +7,13 @@ import { propertyApi, type PropertyItem } from "@/lib/api/properties";
 import { tenantApi, type TenantPreferencesData } from "@/lib/api/tenant";
 import { ComparisonTable } from "@/components/tenant/ComparisonTable";
 import { PreferencesForm } from "@/components/tenant/PreferencesForm";
-import { TenantDashboard, Route as TenantDashboardRoute } from "@/routes/tenant/dashboard";
-import { TenantFavoritesPage } from "@/routes/tenant/favorites";
-import { TenantComparisonPage } from "@/routes/tenant/comparison";
-import { TenantVisitsPage } from "@/routes/tenant/visits";
+import { Route as TenantDashboardRoute } from "@/routes/tenant/dashboard";
+import { TenantDashboard } from "@/components/tenant/TenantDashboard";
+import { TenantFavoritesPage } from "@/components/tenant/TenantFavoritesPage";
+import { TenantComparisonPage } from "@/components/tenant/TenantComparisonPage";
+import { TenantVisitsPage } from "@/components/tenant/TenantVisitsPage";
 import { TenantReviewsPage } from "@/components/tenant/TenantReviewsPage";
-import { TenantMessagesPage } from "@/routes/tenant/messages";
+import { TenantMessagesPage } from "@/components/tenant/TenantMessagesPage";
 import { PropertyCard } from "@/components/property/PropertyCard";
 import { VisitRequestModal } from "@/components/tenant/VisitRequestModal";
 import { ReviewFormModal } from "@/components/tenant/ReviewFormModal";
@@ -21,11 +22,13 @@ import { AuthProvider } from "@/lib/auth";
 import "@/lib/i18n";
 
 vi.mock("@tanstack/react-router", () => ({
-  createFileRoute: (path: string) => (options: Record<string, unknown> = {}) => ({
-    ...options,
-    path,
-    options,
-  }),
+  createFileRoute:
+    (path: string) =>
+    (options: Record<string, unknown> = {}) => ({
+      ...options,
+      path,
+      options,
+    }),
   Link: ({
     children,
     to,
@@ -231,7 +234,6 @@ describe("Phase 4: Tenant Features - Comparison, Preferences, Visits & Reviews",
   });
 
   describe("Tenant Preferences Engine", () => {
-
     it("saves and retrieves rental preferences with minBathrooms", async () => {
       const newPrefs = {
         preferredArea: "Gallamari / Zero Point (KU)",
@@ -317,9 +319,7 @@ describe("Phase 4: Tenant Features - Comparison, Preferences, Visits & Reviews",
 
       // Banner is restored
       expect(
-        await screen.findByText(
-          /পূর্ববর্তী ব্রাউজারে সংরক্ষিত পছন্দসমূহ|Legacy local preferences/i,
-        ),
+        await screen.findByText(/পূর্ববর্তী ব্রাউজারে সংরক্ষিত পছন্দসমূহ|Legacy local preferences/i),
       ).toBeInTheDocument();
       expect(localStorage.getItem("thikana.legacy_prefs_dismissed.u-tenant")).toBeNull();
 
@@ -525,7 +525,9 @@ describe("Phase 4: Tenant Features - Comparison, Preferences, Visits & Reviews",
     it("rolls back optimistic favorite state when API call rejects", async () => {
       localStorage.setItem("thikana.mock.session", "u-tenant");
       vi.spyOn(window, "alert").mockImplementation(() => {});
-      vi.spyOn(tenantApi, "addFavorite").mockRejectedValueOnce(new Error("Network connection error"));
+      vi.spyOn(tenantApi, "addFavorite").mockRejectedValueOnce(
+        new Error("Network connection error"),
+      );
       const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
       qc.setQueryData(["favorites"], []);
 
@@ -597,9 +599,10 @@ describe("Phase 4: Tenant Features - Comparison, Preferences, Visits & Reviews",
     it("initializes comparison state from server query cache for authenticated tenant", async () => {
       localStorage.setItem("thikana.mock.session", "u-tenant");
       const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-      qc.setQueryData(["comparisons"], [
-        { id: sampleProp.id, propertyId: sampleProp.id, displayOrder: 1, property: sampleProp },
-      ]);
+      qc.setQueryData(
+        ["comparisons"],
+        [{ id: sampleProp.id, propertyId: sampleProp.id, displayOrder: 1, property: sampleProp }],
+      );
 
       renderWithClient(<PropertyCard property={sampleProp} />, qc);
 
@@ -635,11 +638,14 @@ describe("Phase 4: Tenant Features - Comparison, Preferences, Visits & Reviews",
       const fourthProp = MOCK_PROPERTIES[3] || { ...sampleProp, id: "prop-fourth" };
 
       const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-      qc.setQueryData(["comparisons"], [
-        { id: "1", propertyId: "1", displayOrder: 1, property: MOCK_PROPERTIES[0] },
-        { id: "2", propertyId: "2", displayOrder: 2, property: MOCK_PROPERTIES[1] },
-        { id: "3", propertyId: "3", displayOrder: 3, property: MOCK_PROPERTIES[2] },
-      ]);
+      qc.setQueryData(
+        ["comparisons"],
+        [
+          { id: "1", propertyId: "1", displayOrder: 1, property: MOCK_PROPERTIES[0] },
+          { id: "2", propertyId: "2", displayOrder: 2, property: MOCK_PROPERTIES[1] },
+          { id: "3", propertyId: "3", displayOrder: 3, property: MOCK_PROPERTIES[2] },
+        ],
+      );
 
       renderWithClient(<PropertyCard property={fourthProp} />, qc);
 
@@ -657,7 +663,9 @@ describe("Phase 4: Tenant Features - Comparison, Preferences, Visits & Reviews",
     it("rolls back comparison optimistic update when API call fails", async () => {
       localStorage.setItem("thikana.mock.session", "u-tenant");
       vi.spyOn(window, "alert").mockImplementation(() => {});
-      vi.spyOn(tenantApi, "addComparison").mockRejectedValueOnce(new Error("Server limit exceeded"));
+      vi.spyOn(tenantApi, "addComparison").mockRejectedValueOnce(
+        new Error("Server limit exceeded"),
+      );
       const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
       qc.setQueryData(["comparisons"], []);
 
@@ -688,9 +696,7 @@ describe("Phase 4: Tenant Features - Comparison, Preferences, Visits & Reviews",
     });
 
     it("synchronizes PropertyCard state directly from parent props", async () => {
-      renderWithClient(
-        <PropertyCard property={sampleProp} isFavorite={true} isCompared={true} />,
-      );
+      renderWithClient(<PropertyCard property={sampleProp} isFavorite={true} isCompared={true} />);
 
       await waitFor(() => {
         const favBtn = screen.getByRole("button", { name: matchFavRemove });
@@ -905,7 +911,9 @@ describe("Phase 4: Tenant Features - Comparison, Preferences, Visits & Reviews",
       });
 
       // Verify that redundant 6-card navigation articles are not rendered
-      expect(screen.queryByText(/Define your preferred area, budget and amenities/i)).not.toBeInTheDocument();
+      expect(
+        screen.queryByText(/Define your preferred area, budget and amenities/i),
+      ).not.toBeInTheDocument();
       expect(screen.queryByText(/Inspect up to 3 listings side-by-side/i)).not.toBeInTheDocument();
     });
 
@@ -935,7 +943,9 @@ describe("Phase 4: Tenant Features - Comparison, Preferences, Visits & Reviews",
 
       await waitFor(() => {
         expect(
-          screen.getByText(/No matching properties found yet|এখনও কোনো ম্যাচিং প্রপার্টি পাওয়া যায়নি/i),
+          screen.getByText(
+            /No matching properties found yet|এখনও কোনো ম্যাচিং প্রপার্টি পাওয়া যায়নি/i,
+          ),
         ).toBeInTheDocument();
         expect(
           screen.getByText(/No visit requests scheduled yet|এখনও কোনো পরিদর্শনের অনুরোধ নেই/i),
@@ -1027,14 +1037,22 @@ describe("Phase 4: Tenant Features - Comparison, Preferences, Visits & Reviews",
       vi.spyOn(tenantApi, "getFavorites").mockResolvedValue([MOCK_PROPERTIES[0]]);
       renderWithClient(<TenantFavoritesPage />);
       await waitFor(() => {
-        const titleRegex = new RegExp(`${MOCK_PROPERTIES[0].title}|${MOCK_PROPERTIES[0].banglaTitle || ""}`, "i");
+        const titleRegex = new RegExp(
+          `${MOCK_PROPERTIES[0].title}|${MOCK_PROPERTIES[0].banglaTitle || ""}`,
+          "i",
+        );
         expect(screen.getAllByText(titleRegex).length).toBeGreaterThanOrEqual(1);
       });
     });
 
     it("TenantComparisonPage renders comparisons from server and clears list", async () => {
       const getCompSpy = vi.spyOn(tenantApi, "getComparisons").mockResolvedValue([
-        { id: "1", propertyId: MOCK_PROPERTIES[0].id, displayOrder: 0, property: MOCK_PROPERTIES[0] },
+        {
+          id: "1",
+          propertyId: MOCK_PROPERTIES[0].id,
+          displayOrder: 0,
+          property: MOCK_PROPERTIES[0],
+        },
       ]);
       const clearSpy = vi.spyOn(tenantApi, "clearComparisons").mockResolvedValue(undefined);
 
@@ -1042,7 +1060,9 @@ describe("Phase 4: Tenant Features - Comparison, Preferences, Visits & Reviews",
 
       await waitFor(() => {
         expect(getCompSpy).toHaveBeenCalled();
-        expect(screen.getByText(/Side-by-Side Property Comparison|পাশাপাশি প্রপার্টি তুলনা/i)).toBeInTheDocument();
+        expect(
+          screen.getByText(/Side-by-Side Property Comparison|পাশাপাশি প্রপার্টি তুলনা/i),
+        ).toBeInTheDocument();
       });
 
       const clearBtn = screen.getByText(/তালিকা খালি করুন|Clear Comparison/i);
@@ -1248,13 +1268,19 @@ describe("Phase 4: Tenant Features - Comparison, Preferences, Visits & Reviews",
       });
 
       // Draft is preserved in input
-      expect(screen.getByDisplayValue("Draft message that should remain on error")).toBeInTheDocument();
+      expect(
+        screen.getByDisplayValue("Draft message that should remain on error"),
+      ).toBeInTheDocument();
     });
   });
 
   describe("Tenant Dashboard SEO, Privacy, and Indexing Guards", () => {
     it("configures noindex, nofollow on TenantDashboard Route head", () => {
-      const headConfig = (TenantDashboardRoute as { head?: () => { meta: Array<{ name?: string; content?: string; title?: string }> } }).head?.();
+      const headConfig = (
+        TenantDashboardRoute as {
+          head?: () => { meta: Array<{ name?: string; content?: string; title?: string }> };
+        }
+      ).head?.();
       expect(headConfig).toBeDefined();
       expect(headConfig?.meta).toContainEqual({
         name: "robots",

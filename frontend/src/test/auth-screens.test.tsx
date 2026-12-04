@@ -11,7 +11,7 @@ import { RoleLayout } from "@/components/layout/RoleLayout";
 import { SiteHeader } from "@/components/layout/AppShell";
 import { AuthProvider, useAuth, type User } from "@/lib/auth";
 import "@/lib/i18n";
-import { ProfilePage } from "@/routes/profile";
+import { ProfilePage } from "@/components/profile/ProfilePage";
 
 vi.mock("@tanstack/react-router", () => ({
   createFileRoute: () => () => ({}),
@@ -469,7 +469,9 @@ describe("Phase 3 Cycle 1: Login Redirect Security & Cache Purging", () => {
     await screen.findByText("Ready!");
 
     // Cache must remain untouched across hydration
-    expect(queryClient.getQueryData(["publicProperties"])).toEqual([{ id: "prop-1", title: "Flat" }]);
+    expect(queryClient.getQueryData(["publicProperties"])).toEqual([
+      { id: "prop-1", title: "Flat" },
+    ]);
   });
 
   it("failed authentication does not alter user session or purge cache", async () => {
@@ -491,7 +493,9 @@ describe("Phase 3 Cycle 1: Login Redirect Security & Cache Purging", () => {
       return (
         <div>
           <span data-testid="user-display">{user ? user.email : "guest"}</span>
-          <button type="button" onClick={() => setUser(tenantUser)}>Set Tenant</button>
+          <button type="button" onClick={() => setUser(tenantUser)}>
+            Set Tenant
+          </button>
         </div>
       );
     }
@@ -534,7 +538,9 @@ describe("Phase 3 Cycle 1: Login Redirect Security & Cache Purging", () => {
       if (!ready) return <div>Loading...</div>;
       return (
         <div>
-          <button type="button" onClick={() => setUser(authenticatedUser)}>Log In</button>
+          <button type="button" onClick={() => setUser(authenticatedUser)}>
+            Log In
+          </button>
           <SiteHeader />
         </div>
       );
@@ -554,7 +560,9 @@ describe("Phase 3 Cycle 1: Login Redirect Security & Cache Purging", () => {
     });
 
     // 1. Account / Dashboard navigation is present
-    const dashboardLink = screen.getByRole("link", { name: /account|অ্যাকাউন্ট|dashboard|ড্যাশবোর্ড/i });
+    const dashboardLink = screen.getByRole("link", {
+      name: /account|অ্যাকাউন্ট|dashboard|ড্যাশবোর্ড/i,
+    });
     expect(dashboardLink).toBeInTheDocument();
 
     // 2. Profile link is present, links to /profile, and has accessible title/label
@@ -608,7 +616,9 @@ describe("Phase 3 Cycle 1: Login Redirect Security & Cache Purging", () => {
         if (!ready) return <div>Loading...</div>;
         return (
           <div>
-            <button type="button" onClick={() => setUser(tenantUser)}>Set User</button>
+            <button type="button" onClick={() => setUser(tenantUser)}>
+              Set User
+            </button>
             <ProfilePage />
           </div>
         );
@@ -632,9 +642,13 @@ describe("Phase 3 Cycle 1: Login Redirect Security & Cache Purging", () => {
       expect(screen.getByText("rahim@example.com")).toBeInTheDocument();
 
       // Tenant-specific shortcuts rendered
-      expect(screen.getByRole("link", { name: /rental preferences|ভাড়ার পছন্দসমূহ/i })).toBeInTheDocument();
+      expect(
+        screen.getByRole("link", { name: /rental preferences|ভাড়ার পছন্দসমূহ/i }),
+      ).toBeInTheDocument();
       expect(screen.getByRole("link", { name: /saved homes|সংরক্ষিত বাড়ি/i })).toBeInTheDocument();
-      expect(screen.getByRole("link", { name: /scheduled visits|নির্ধারিত পরিদর্শন/i })).toBeInTheDocument();
+      expect(
+        screen.getByRole("link", { name: /scheduled visits|নির্ধারিত পরিদর্শন/i }),
+      ).toBeInTheDocument();
 
       // Email and role inputs are read-only
       const emailInput = screen.getByLabelText(/email address|ইমেইল ঠিকানা/i);
@@ -662,7 +676,9 @@ describe("Phase 3 Cycle 1: Login Redirect Security & Cache Purging", () => {
         if (!ready) return <div>Loading...</div>;
         return (
           <div>
-            <button type="button" onClick={() => setUser(landlordUser)}>Set User</button>
+            <button type="button" onClick={() => setUser(landlordUser)}>
+              Set User
+            </button>
             <ProfilePage />
           </div>
         );
@@ -682,8 +698,12 @@ describe("Phase 3 Cycle 1: Login Redirect Security & Cache Purging", () => {
       });
 
       // Landlord shortcuts rendered
-      expect(screen.getByRole("link", { name: /my listed properties|আমার তালিকাভুক্ত সম্পত্তি/i })).toBeInTheDocument();
-      expect(screen.getByRole("link", { name: /contact requests|যোগাযোগের অনুরোধ/i })).toBeInTheDocument();
+      expect(
+        screen.getByRole("link", { name: /my listed properties|আমার তালিকাভুক্ত সম্পত্তি/i }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("link", { name: /contact requests|যোগাযোগের অনুরোধ/i }),
+      ).toBeInTheDocument();
     });
 
     it("renders admin profile with administration shortcuts", async () => {
@@ -702,7 +722,9 @@ describe("Phase 3 Cycle 1: Login Redirect Security & Cache Purging", () => {
         if (!ready) return <div>Loading...</div>;
         return (
           <div>
-            <button type="button" onClick={() => setUser(adminUser)}>Set User</button>
+            <button type="button" onClick={() => setUser(adminUser)}>
+              Set User
+            </button>
             <ProfilePage />
           </div>
         );
@@ -722,7 +744,9 @@ describe("Phase 3 Cycle 1: Login Redirect Security & Cache Purging", () => {
       });
 
       // Admin shortcuts rendered
-      expect(screen.getByRole("link", { name: /admin dashboard|অ্যাডমিন ড্যাশবোর্ড/i })).toBeInTheDocument();
+      expect(
+        screen.getByRole("link", { name: /admin dashboard|অ্যাডমিন ড্যাশবোর্ড/i }),
+      ).toBeInTheDocument();
       expect(screen.getByRole("link", { name: /audit logs|সিস্টেম অডিট লগ/i })).toBeInTheDocument();
     });
 
@@ -742,7 +766,9 @@ describe("Phase 3 Cycle 1: Login Redirect Security & Cache Purging", () => {
         if (!ready) return <div>Loading...</div>;
         return (
           <div>
-            <button type="button" onClick={() => setUser(testUser)}>Set User</button>
+            <button type="button" onClick={() => setUser(testUser)}>
+              Set User
+            </button>
             <ProfilePage />
           </div>
         );
@@ -775,7 +801,9 @@ describe("Phase 3 Cycle 1: Login Redirect Security & Cache Purging", () => {
       await act(async () => {
         saveBtn.click();
       });
-      expect(screen.getByText(/full name is required|পুরো নাম প্রদান করা আবশ্যক/i)).toBeInTheDocument();
+      expect(
+        screen.getByText(/full name is required|পুরো নাম প্রদান করা আবশ্যক/i),
+      ).toBeInTheDocument();
 
       // Cancel button resets to initial persisted values
       await act(async () => {

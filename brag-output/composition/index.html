@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="bn" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>ঠিকানা (Thikana) — Motion Graphics Launch Promo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground-dark: #070a12;
+        --card-bg: rgba(18, 25, 42, 0.88);
+        --card-border: rgba(255, 255, 255, 0.12);
+        --accent-emerald: #10b981;
+        --accent-emerald-glow: rgba(16, 185, 129, 0.35);
+        --accent-red: #ef4444;
+        --accent-gold: #f59e0b;
+        --accent-cyan: #06b6d4;
+        --accent-blue: #3b82f6;
+        --font-main: "Hind Siliguri", "Inter", sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground-dark);
+        font-family: var(--font-main);
+        color: #ffffff;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        perspective: 1400px;
+        background: #060911;
+      }
+
+      /* Animated Ambient Cyber Grid & Glows */
+      .bg-grid {
+        position: absolute;
+        inset: 0;
+        background-image: 
+          linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 80px 80px;
+        mask-image: radial-gradient(circle at 50% 50%, black 40%, transparent 80%);
+        pointer-events: none;
+        z-index: 1;
+      }
+      .glow-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(100px);
+        pointer-events: none;
+        opacity: 0.6;
+        z-index: 2;
+      }
+
+      /* Scenes */
+      .scene {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 80px 60px;
+        opacity: 0;
+        visibility: hidden;
+        z-index: 10;
+        transform-style: preserve-3d;
+      }
+
+      /* Motion Cards */
+      .motion-panel {
+        background: var(--card-bg);
+        backdrop-filter: blur(30px);
+        -webkit-backdrop-filter: blur(30px);
+        border: 1.5px solid var(--card-border);
+        box-shadow: 0 35px 80px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        border-radius: 36px;
+      }
+
+      .badge-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 34px;
+        border-radius: 9999px;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+
+      /* Shimmer text effect */
+      .shimmer-text {
+        background: linear-gradient(90deg, #ffffff 0%, #34d399 50%, #ffffff 100%);
+        background-size: 200% auto;
+        color: transparent;
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
+
+      /* Macro Device Container */
+      .macro-device {
+        width: 780px;
+        background: #0b1120;
+        border-radius: 48px;
+        border: 2px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 45px 120px rgba(0, 0, 0, 0.8), 0 0 60px rgba(16, 185, 129, 0.25);
+        overflow: hidden;
+        position: relative;
+        transform-style: preserve-3d;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="60"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- Background Motion FX -->
+      <div class="bg-grid"></div>
+      <div id="orb-1" class="glow-orb" style="width: 700px; height: 700px; background: rgba(16, 185, 129, 0.25); top: 10%; left: 15%;"></div>
+      <div id="orb-2" class="glow-orb" style="width: 600px; height: 600px; background: rgba(56, 189, 248, 0.2); bottom: 15%; right: 10%;"></div>
+
+      <!-- Audio Tracks -->
+      <audio
+        id="bg-music"
+        data-start="0"
+        data-duration="60"
+        data-track-index="10"
+        data-volume="0.18"
+        src="assets/music/happy-beats-business-moves-vol-10-by-ende-dot-app.mp3"
+      ></audio>
+
+      <!-- Expressive Spoken Female Voiceovers in Bangla -->
+      <audio id="vo-1" data-start="0.3" data-duration="6.50" data-track-index="1" data-volume="1" src="assets/vo-1.wav"></audio>
+      <audio id="vo-2" data-start="7.5" data-duration="6.62" data-track-index="2" data-volume="1" src="assets/vo-2.wav"></audio>
+      <audio id="vo-3" data-start="15.5" data-duration="9.91" data-track-index="3" data-volume="1" src="assets/vo-3.wav"></audio>
+      <audio id="vo-4" data-start="27.2" data-duration="9.00" data-track-index="4" data-volume="1" src="assets/vo-4.wav"></audio>
+      <audio id="vo-5" data-start="38.2" data-duration="7.85" data-track-index="5" data-volume="1" src="assets/vo-5.wav"></audio>
+      <audio id="vo-6" data-start="48.5" data-duration="7.99" data-track-index="6" data-volume="1" src="assets/vo-6.wav"></audio>
+
+      <!-- Kinetic SFX Layer -->
+      <audio id="sfx-impact-1" data-start="0.2" data-duration="0.3" data-track-index="11" data-volume="0.7" src="assets/sfx/impact/impactSoft_medium_001.ogg"></audio>
+      <audio id="sfx-slide-1" data-start="7.4" data-duration="0.6" data-track-index="12" data-volume="0.5" src="assets/sfx/casino/card-slide-1.ogg"></audio>
+      <audio id="sfx-click-1" data-start="15.4" data-duration="0.1" data-track-index="13" data-volume="0.6" src="assets/sfx/interface/click_001.ogg"></audio>
+      <audio id="sfx-drop-1" data-start="27.0" data-duration="0.11" data-track-index="14" data-volume="0.5" src="assets/sfx/interface/drop_001.ogg"></audio>
+      <audio id="sfx-place-1" data-start="38.0" data-duration="0.7" data-track-index="15" data-volume="0.5" src="assets/sfx/casino/card-place-1.ogg"></audio>
+      <audio id="sfx-bell" data-start="48.2" data-duration="1.5" data-track-index="16" data-volume="0.8" src="assets/sfx/impact/impactBell_heavy_000.ogg"></audio>
+
+      <!-- ================= SCENE 1: THE RELATABLE HOOK (0.0s - 7.0s) ================= -->
+      <div id="scene-1" class="scene" style="opacity: 1; visibility: visible;">
+        <!-- Pulsing 3D Location House Pin (SVG) -->
+        <div id="s1-pin" style="margin-bottom: 40px; position: relative;">
+          <div id="s1-pin-ring" style="position: absolute; inset: -20px; border-radius: 50%; border: 2px dashed rgba(239, 68, 68, 0.4); pointer-events: none;"></div>
+          <svg viewBox="0 0 32 32" width="150" height="150">
+            <path d="M16 2c-6.6 0-12 5.2-12 11.7C4 22 16 30 16 30s12-8 12-16.3C28 7.2 22.6 2 16 2Z" fill="#ffffff" />
+            <path d="M11 20v-6.2L16 10l5 3.8V20h-3.4v-4h-3.2v4Z" fill="#070a12" />
+          </svg>
+        </div>
+
+        <div id="s1-badge" class="badge-pill" style="background: rgba(239, 68, 68, 0.15); border: 2px solid #ef4444; color: #fca5a5; margin-bottom: 34px;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span>খুলনায় বাসা খোঁজার ভোগান্তি?</span>
+        </div>
+
+        <h1 id="s1-title" style="font-size: 72px; font-weight: 800; line-height: 1.25; text-align: center; max-width: 940px; margin-bottom: 30px;">
+          বাসা খুঁজতে গিয়ে আর কত হয়রানি? <br/>
+          <span style="color: #f87171;">দালালের চক্করে পড়ে</span> টাকা নষ্ট করবেন!
+        </h1>
+
+        <div id="s1-sub" class="motion-panel" style="padding: 22px 42px; display: flex; align-items: center; gap: 18px;">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="15" y1="9" x2="9" y2="15"></line>
+            <line x1="9" y1="9" x2="15" y2="15"></line>
+          </svg>
+          <p style="font-size: 30px; font-weight: 600; color: #cbd5e1;">শিক্ষার্থী ও চাকরিজীবীদের চেনা দুর্ভোগ</p>
+        </div>
+      </div>
+
+      <!-- ================= SCENE 2: THE 3 PAIN POINTS (7.0s - 15.0s) ================= -->
+      <div id="scene-2" class="scene">
+        <div id="s2-badge" class="badge-pill" style="background: rgba(239, 68, 68, 0.15); border: 2px solid #ef4444; color: #fca5a5; margin-bottom: 32px;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 22 22 22 12 2"></polygon>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span>৩টি সাধারণ ভোগান্তি</span>
+        </div>
+
+        <h2 id="s2-title" style="font-size: 60px; font-weight: 800; text-align: center; margin-bottom: 46px;">
+          আপনার সাথেও কি এমন ঘটেছে?
+        </h2>
+
+        <div style="display: flex; flex-direction: column; gap: 24px; width: 100%; max-width: 900px;">
+          <!-- Card 1 -->
+          <div id="s2-card-1" class="motion-panel" style="padding: 30px 38px; display: flex; align-items: center; gap: 26px; border-left: 6px solid #ef4444;">
+            <div style="width: 74px; height: 74px; border-radius: 20px; background: rgba(239, 68, 68, 0.18); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="1" x2="12" y2="23"></line>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 style="font-size: 36px; font-weight: 700; color: #ffffff;">অতিরিক্ত ভিজিট ফি ও দালালি</h3>
+              <p style="font-size: 26px; color: #94a3b8; margin-top: 4px;">বাসা দেখার আগেই বাড়তি টাকা দাবির চাপ</p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div id="s2-card-2" class="motion-panel" style="padding: 30px 38px; display: flex; align-items: center; gap: 26px; border-left: 6px solid #f59e0b;">
+            <div style="width: 74px; height: 74px; border-radius: 20px; background: rgba(245, 158, 11, 0.18); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect>
+                <circle cx="9" cy="9" r="2"></circle>
+                <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 style="font-size: 36px; font-weight: 700; color: #ffffff;">ভুয়ো ছবি ও মনগড়া বর্ণনা</h3>
+              <p style="font-size: 26px; color: #94a3b8; margin-top: 4px;">বিজ্ঞাপনের সাথে বাস্তবের কোনো মিল নেই</p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div id="s2-card-3" class="motion-panel" style="padding: 30px 38px; display: flex; align-items: center; gap: 26px; border-left: 6px solid #ec4899;">
+            <div style="width: 74px; height: 74px; border-radius: 20px; background: rgba(236, 72, 153, 0.18); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <div>
+              <h3 style="font-size: 36px; font-weight: 700; color: #ffffff;">ভুল লোকেশন ও ঘুরে ঘুরে হয়রানি</h3>
+              <p style="font-size: 26px; color: #94a3b8; margin-top: 4px;">গলির পর গলি হেঁটে মূল্যবান সময় অপচয়</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="s2-solve-pill" class="badge-pill" style="margin-top: 46px; background: rgba(16, 185, 129, 0.18); border: 2px solid #10b981; color: #6ee7b7;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>এবার বাসা খোঁজার এই ভোগান্তি পুরোপুরি বন্ধ!</span>
+        </div>
+      </div>
+
+      <!-- ================= SCENE 3: THE SOLUTION — MACRO APP SHOWCASE (15.0s - 26.5s) ================= -->
+      <div id="scene-3" class="scene">
+        <div id="s3-badge" class="badge-pill" style="background: rgba(16, 185, 129, 0.16); border: 2px solid #10b981; color: #34d399; margin-bottom: 20px;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path>
+          </svg>
+          <span>খুলনাবাসীর জন্য নতুন সমাধান</span>
+        </div>
+
+        <h2 id="s3-headline" style="font-size: 64px; font-weight: 800; text-align: center; margin-bottom: 30px;">
+          চলে এসেছে <span style="color: #34d399;">ঠিকানা</span>
+        </h2>
+
+        <!-- High-End 3D Macro Product Card Mockup -->
+        <div id="s3-device" class="macro-device">
+          <!-- App Header Bar -->
+          <div style="padding: 24px 32px; background: #0f172a; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+            <div style="display: flex; align-items: center; gap: 14px;">
+              <svg viewBox="0 0 32 32" width="38" height="38">
+                <path d="M16 2c-6.6 0-12 5.2-12 11.7C4 22 16 30 16 30s12-8 12-16.3C28 7.2 22.6 2 16 2Z" fill="#ffffff" />
+                <path d="M11 20v-6.2L16 10l5 3.8V20h-3.4v-4h-3.2v4Z" fill="#0b1120" />
+              </svg>
+              <span style="font-size: 32px; font-weight: 800; color: #ffffff;">ঠিকানা</span>
+            </div>
+            <div style="display: flex; gap: 10px;">
+              <span style="background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; color: #6ee7b7; padding: 6px 16px; border-radius: 20px; font-size: 20px; font-weight: 700;">কুয়েট গেট জোন</span>
+              <span style="background: rgba(255, 255, 255, 0.1); padding: 6px 16px; border-radius: 20px; font-size: 20px; color: #94a3b8;">সোনাডাঙ্গা</span>
+            </div>
+          </div>
+
+          <!-- Featured Property Macro Card -->
+          <div style="padding: 32px;">
+            <div style="position: relative; width: 100%; height: 380px; border-radius: 30px; overflow: hidden; margin-bottom: 26px; border: 1px solid rgba(255, 255, 255, 0.15);">
+              <img src="assets/images/mobile-properties.png" alt="Thikana Real Listing" style="width: 100%; height: 100%; object-fit: cover;" />
+              <!-- Floating Verified Badge -->
+              <div style="position: absolute; top: 20px; left: 20px; background: rgba(16, 185, 129, 0.95); backdrop-filter: blur(10px); color: #ffffff; padding: 10px 22px; border-radius: 9999px; font-size: 22px; font-weight: 700; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.4);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>১০০% ফিজিক্যাল ভেরিফায়েড</span>
+              </div>
+            </div>
+
+            <!-- Price & Title Details -->
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px;">
+              <div style="font-size: 46px; font-weight: 800; color: #34d399;">
+                ৳৮,৫০০ <span style="font-size: 26px; font-weight: 500; color: #94a3b8;">/মাসিক ভাড়া</span>
+              </div>
+              <div style="font-size: 22px; color: #38bdf8; font-weight: 600;">জিরো ব্রোকার ফি</div>
+            </div>
+
+            <h3 style="font-size: 36px; font-weight: 700; color: #ffffff; margin-bottom: 10px;">
+              কুয়েট মেইন গেটের কাছে শান্ত ২ রুমের ফ্ল্যাট
+            </h3>
+            <p style="font-size: 24px; color: #94a3b8; display: flex; align-items: center; gap: 10px; margin-bottom: 24px;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              কুয়েট গেট / তেলিগাতী, খুলনা
+            </p>
+
+            <!-- Amenities Badges -->
+            <div style="display: flex; gap: 16px; margin-bottom: 28px;">
+              <span style="background: rgba(255, 255, 255, 0.08); padding: 10px 20px; border-radius: 16px; font-size: 22px; font-weight: 600;">২ বেডরুম</span>
+              <span style="background: rgba(255, 255, 255, 0.08); padding: 10px 20px; border-radius: 16px; font-size: 22px; font-weight: 600;">২ বাথরুম</span>
+              <span style="background: rgba(255, 255, 255, 0.08); padding: 10px 20px; border-radius: 16px; font-size: 22px; font-weight: 600;">৭৮০ বর্গফুট</span>
+            </div>
+
+            <!-- Call Landlord Direct CTA -->
+            <div style="width: 100%; background: #10b981; padding: 20px; border-radius: 20px; display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 28px; font-weight: 700; color: #ffffff; box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>সরাসরি বাড়িওয়ালাকে কল করুন</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= SCENE 4: 8-POINT PHYSICAL INSPECTION (26.5s - 37.5s) ================= -->
+      <div id="scene-4" class="scene">
+        <div id="s4-badge" class="badge-pill" style="background: rgba(56, 189, 248, 0.16); border: 2px solid #38bdf8; color: #7dd3fc; margin-bottom: 24px;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+          <span>৮-পয়েন্ট ফিজিক্যাল ভেরিফিকেশন</span>
+        </div>
+
+        <h2 id="s4-title" style="font-size: 60px; font-weight: 800; text-align: center; margin-bottom: 50px; max-width: 940px;">
+          আমাদের টিম প্রতিটি বাসা <span style="color: #38bdf8;">নিজে ঘুরে যাচাই</span> করে
+        </h2>
+
+        <!-- 2x2 Kinetic Verification Grid -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; max-width: 940px;">
+          <!-- Item 1 -->
+          <div id="s4-box-1" class="motion-panel" style="padding: 38px 32px; border-top: 5px solid #10b981;">
+            <div style="width: 68px; height: 68px; border-radius: 18px; background: rgba(16, 185, 129, 0.2); display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h4 style="font-size: 34px; font-weight: 700; color: #ffffff; margin-bottom: 8px;">আলাদা বিদ্যুৎ মিটার</h4>
+            <p style="font-size: 24px; color: #94a3b8;">সরাসরি সঠিক রিডিং ও ন্যায্য বিলের শতভাগ গ্যারান্টি</p>
+          </div>
+
+          <!-- Item 2 -->
+          <div id="s4-box-2" class="motion-panel" style="padding: 38px 32px; border-top: 5px solid #38bdf8;">
+            <div style="width: 68px; height: 68px; border-radius: 18px; background: rgba(56, 189, 248, 0.2); display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h4 style="font-size: 34px; font-weight: 700; color: #ffffff; margin-bottom: 8px;">পানি ও গ্যাস সাপ্লাই</h4>
+            <p style="font-size: 24px; color: #94a3b8;">সার্বক্ষণিক সরবরাহ সরাসরি সরেজমিনে পরীক্ষিত</p>
+          </div>
+
+          <!-- Item 3 -->
+          <div id="s4-box-3" class="motion-panel" style="padding: 38px 32px; border-top: 5px solid #f59e0b;">
+            <div style="width: 68px; height: 68px; border-radius: 18px; background: rgba(245, 158, 11, 0.2); display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h4 style="font-size: 34px; font-weight: 700; color: #ffffff; margin-bottom: 8px;">ওয়াইফাই ও নিরাপত্তা</h4>
+            <p style="font-size: 24px; color: #94a3b8;">ছাত্র ও পরিবার উভয়ের জন্য নিরাপদ পরিবেশ</p>
+          </div>
+
+          <!-- Item 4 -->
+          <div id="s4-box-4" class="motion-panel" style="padding: 38px 32px; border-top: 5px solid #c084fc;">
+            <div style="width: 68px; height: 68px; border-radius: 18px; background: rgba(192, 132, 252, 0.2); display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h4 style="font-size: 34px; font-weight: 700; color: #ffffff; margin-bottom: 8px;">নো হিডেন চার্জেস</h4>
+            <p style="font-size: 24px; color: #94a3b8;">বাস্তব ছবি ও তথ্যের শতভাগ সত্যতা নিশ্চিত</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= SCENE 5: DIRECT CONNECTION — 0% BROKERAGE (37.5s - 47.5s) ================= -->
+      <div id="scene-5" class="scene">
+        <div id="s5-badge" class="badge-pill" style="background: rgba(245, 158, 11, 0.16); border: 2px solid #f59e0b; color: #fcd34d; margin-bottom: 24px;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>১০০% ব্রোকার ফি মুক্ত প্ল্যাটফর্ম</span>
+        </div>
+
+        <div id="s5-stat" style="text-align: center; margin-bottom: 40px;">
+          <h2 style="font-size: 130px; font-weight: 900; line-height: 1; color: #10b981; text-shadow: 0 0 60px rgba(16, 185, 129, 0.5);">
+            ০% ব্রোকার ফি
+          </h2>
+          <p style="font-size: 38px; font-weight: 700; color: #ffffff; margin-top: 14px;">
+            কোনো দালাল নেই • এক টাকাও অতিরিক্ত চার্জ নেই
+          </p>
+        </div>
+
+        <!-- Connection Beam Animation Card -->
+        <div id="s5-flow" class="motion-panel" style="width: 100%; max-width: 920px; padding: 46px 40px; display: flex; align-items: center; justify-content: space-around; position: relative;">
+          <!-- Left: Tenant -->
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; z-index: 5;">
+            <div style="width: 100px; height: 100px; border-radius: 50%; background: rgba(56, 189, 248, 0.2); border: 3px solid #38bdf8; display: flex; align-items: center; justify-content: center;">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <span style="font-size: 30px; font-weight: 700; color: #ffffff;">ভাড়াটিয়া</span>
+          </div>
+
+          <!-- Middle: Animated Beam & Direct Deal -->
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; z-index: 5;">
+            <div id="s5-beam" style="width: 280px; height: 4px; background: linear-gradient(90deg, #38bdf8, #10b981, #f59e0b); border-radius: 999px; box-shadow: 0 0 20px #10b981;"></div>
+            <span style="font-size: 24px; font-weight: 700; color: #34d399; letter-spacing: 1px;">সরাসরি ডিল ফাইনাল</span>
+          </div>
+
+          <!-- Right: Landlord -->
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; z-index: 5;">
+            <div style="width: 100px; height: 100px; border-radius: 50%; background: rgba(16, 185, 129, 0.2); border: 3px solid #10b981; display: flex; align-items: center; justify-content: center;">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <span style="font-size: 30px; font-weight: 700; color: #ffffff;">বাড়ির মালিক</span>
+          </div>
+        </div>
+
+        <div id="s5-bottom-callout" style="margin-top: 40px; font-size: 32px; font-weight: 700; color: #e2e8f0; text-align: center;">
+          স্বচ্ছ চুক্তি ও নিশ্চিন্ত নিরাপত্তার একমাত্র ঠিকানা
+        </div>
+      </div>
+
+      <!-- ================= SCENE 6: OUTRO — PRE-LAUNCH COMING SOON (47.5s - 60.0s) ================= -->
+      <div id="scene-6" class="scene">
+        <!-- Radiant Brand Pin -->
+        <div id="s6-logo" style="margin-bottom: 24px; position: relative;">
+          <div id="s6-halo" style="position: absolute; inset: -30px; border-radius: 50%; background: radial-gradient(circle, rgba(16, 185, 129, 0.4) 0%, transparent 70%); filter: blur(20px);"></div>
+          <svg viewBox="0 0 32 32" width="160" height="160" style="position: relative; z-index: 5;">
+            <path d="M16 2c-6.6 0-12 5.2-12 11.7C4 22 16 30 16 30s12-8 12-16.3C28 7.2 22.6 2 16 2Z" fill="#ffffff" />
+            <path d="M11 20v-6.2L16 10l5 3.8V20h-3.4v-4h-3.2v4Z" fill="#070a12" />
+          </svg>
+        </div>
+
+        <h1 id="s6-brand-name" style="font-size: 104px; font-weight: 900; letter-spacing: -1px; margin-bottom: 8px; color: #ffffff;">
+          ঠিকানা
+        </h1>
+
+        <div id="s6-tagline" style="font-size: 34px; font-weight: 700; color: #34d399; margin-bottom: 46px; letter-spacing: 1px;">
+          আপনার বিশ্বস্ত আশ্রয়
+        </div>
+
+        <!-- Pre-Launch Card -->
+        <div id="s6-cta-card" class="motion-panel" style="width: 100%; max-width: 900px; padding: 48px 40px; text-align: center; border: 2px solid rgba(16, 185, 129, 0.4); box-shadow: 0 35px 90px rgba(16, 185, 129, 0.25);">
+          <div class="badge-pill" style="background: rgba(245, 158, 11, 0.18); border: 2px solid #f59e0b; color: #fcd34d; font-size: 32px; padding: 14px 44px; margin-bottom: 24px;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>খুলনায় শীঘ্রই আসছে!</span>
+          </div>
+
+          <p style="font-size: 32px; font-weight: 700; color: #ffffff; line-height: 1.45; margin-bottom: 34px;">
+            প্রি-লঞ্চ মেস বুকিং ও সকল আপডেটের জন্য আজই চোখ রাখুন আমাদের ফেসবুক পেইজে
+          </p>
+
+          <div style="background: rgba(255, 255, 255, 0.08); border: 2px solid rgba(255, 255, 255, 0.2); border-radius: 9999px; padding: 18px 44px; display: inline-flex; align-items: center; gap: 18px; margin-bottom: 16px;">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="#38bdf8">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+            <span style="font-size: 32px; font-weight: 800; color: #ffffff;">facebook.com/thikanakhulna</span>
+          </div>
+        </div>
+
+        <div id="s6-city-pills" style="margin-top: 44px; font-size: 26px; color: #64748b; font-weight: 700; letter-spacing: 2px;">
+          খুলনা • কুয়েট • গল্লামারী • সোনাডাঙ্গা • বয়রা
+        </div>
+      </div>
+    </div>
+
+    <!-- Master GSAP Motion Graphics Timeline -->
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+
+      // Ambient dynamic glowing background
+      gsap.to("#orb-1", { x: 80, y: 100, duration: 8, yoyo: true, repeat: -1, ease: "sine.inOut" });
+      gsap.to("#orb-2", { x: -60, y: -80, duration: 7, yoyo: true, repeat: -1, ease: "sine.inOut" });
+
+      // ================= SCENE 1 (0.0s - 7.0s) =================
+      tl.set("#scene-1", { opacity: 1, visibility: "visible" }, 0);
+      tl.fromTo("#s1-pin", { scale: 0.8 }, { scale: 1, duration: 0.8, ease: "back.out(2)" }, 0);
+      tl.to("#s1-pin-ring", { scale: 1.3, opacity: 0, duration: 2.0, repeat: 2, ease: "power2.out" }, 0.2);
+      tl.fromTo("#s1-badge", { y: 20 }, { y: 0, duration: 0.6, ease: "power2.out" }, 0.1);
+      tl.fromTo("#s1-title", { y: 30 }, { y: 0, duration: 0.8, ease: "power2.out" }, 0.3);
+      tl.from("#s1-sub", { y: 40, opacity: 0, duration: 0.8, ease: "back.out(1.5)" }, 0.8);
+      tl.to("#s1-pin", { y: -12, duration: 2.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.5);
+
+      // Exit Scene 1
+      tl.to("#scene-1", { opacity: 0, scale: 0.94, duration: 0.5, ease: "power2.in" }, 6.5);
+      tl.set("#scene-1", { visibility: "hidden" }, 7.0);
+
+      // ================= SCENE 2 (7.0s - 15.0s) =================
+      tl.set("#scene-2", { opacity: 1, visibility: "visible" }, 7.0);
+      tl.from("#s2-badge", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, 7.1);
+      tl.from("#s2-title", { y: 35, opacity: 0, duration: 0.7, ease: "power3.out" }, 7.3);
+      tl.from("#s2-card-1", { x: -80, rotateY: 15, opacity: 0, duration: 0.7, ease: "back.out(1.4)" }, 7.8);
+      tl.from("#s2-card-2", { x: 80, rotateY: -15, opacity: 0, duration: 0.7, ease: "back.out(1.4)" }, 9.0);
+      tl.from("#s2-card-3", { x: -80, rotateY: 15, opacity: 0, duration: 0.7, ease: "back.out(1.4)" }, 10.2);
+      tl.from("#s2-solve-pill", { scale: 0.8, opacity: 0, duration: 0.8, ease: "back.out(1.6)" }, 11.6);
+      tl.to("#s2-solve-pill", { scale: 1.05, duration: 1.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 12.6);
+
+      // Exit Scene 2
+      tl.to("#scene-2", { opacity: 0, scale: 0.94, duration: 0.5, ease: "power2.in" }, 14.5);
+      tl.set("#scene-2", { visibility: "hidden" }, 15.0);
+
+      // ================= SCENE 3 (15.0s - 26.5s) =================
+      tl.set("#scene-3", { opacity: 1, visibility: "visible" }, 15.0);
+      tl.from("#s3-badge", { y: -20, opacity: 0, duration: 0.6, ease: "power3.out" }, 15.1);
+      tl.from("#s3-headline", { y: -30, opacity: 0, duration: 0.8, ease: "power3.out" }, 15.4);
+      tl.from("#s3-device", { 
+        y: 120, 
+        rotateX: 14, 
+        rotateY: -10, 
+        scale: 0.88, 
+        opacity: 0, 
+        duration: 1.2, 
+        ease: "power3.out" 
+      }, 15.8);
+      // Smooth 3D floating movement
+      tl.to("#s3-device", { 
+        rotateX: -4, 
+        rotateY: 6, 
+        y: "-=18", 
+        duration: 4.5, 
+        yoyo: true, 
+        repeat: 1, 
+        ease: "sine.inOut" 
+      }, 17.5);
+
+      // Exit Scene 3
+      tl.to("#scene-3", { opacity: 0, scale: 0.94, duration: 0.5, ease: "power2.in" }, 26.0);
+      tl.set("#scene-3", { visibility: "hidden" }, 26.5);
+
+      // ================= SCENE 4 (26.5s - 37.5s) =================
+      tl.set("#scene-4", { opacity: 1, visibility: "visible" }, 26.5);
+      tl.from("#s4-badge", { y: 30, opacity: 0, duration: 0.6, ease: "power3.out" }, 26.7);
+      tl.from("#s4-title", { y: 35, opacity: 0, duration: 0.8, ease: "power3.out" }, 27.0);
+      tl.from("#s4-box-1", { scale: 0.8, rotateX: 10, opacity: 0, duration: 0.6, ease: "back.out(1.5)" }, 27.8);
+      tl.from("#s4-box-2", { scale: 0.8, rotateX: 10, opacity: 0, duration: 0.6, ease: "back.out(1.5)" }, 29.2);
+      tl.from("#s4-box-3", { scale: 0.8, rotateX: 10, opacity: 0, duration: 0.6, ease: "back.out(1.5)" }, 30.6);
+      tl.from("#s4-box-4", { scale: 0.8, rotateX: 10, opacity: 0, duration: 0.6, ease: "back.out(1.5)" }, 32.0);
+      tl.to("#scene-4", { y: "-=10", duration: 2.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 33.0);
+
+      // Exit Scene 4
+      tl.to("#scene-4", { opacity: 0, scale: 0.94, duration: 0.5, ease: "power2.in" }, 37.0);
+      tl.set("#scene-4", { visibility: "hidden" }, 37.5);
+
+      // ================= SCENE 5 (37.5s - 47.5s) =================
+      tl.set("#scene-5", { opacity: 1, visibility: "visible" }, 37.5);
+      tl.from("#s5-badge", { y: 25, opacity: 0, duration: 0.6, ease: "power3.out" }, 37.7);
+      tl.from("#s5-stat", { scale: 0.75, opacity: 0, duration: 1.0, ease: "back.out(1.8)" }, 38.2);
+      tl.from("#s5-flow", { y: 60, opacity: 0, duration: 0.9, ease: "power3.out" }, 39.2);
+      tl.fromTo("#s5-beam", { width: 0 }, { width: 280, duration: 1.2, ease: "power2.inOut" }, 40.0);
+      tl.from("#s5-bottom-callout", { y: 20, opacity: 0, duration: 0.8, ease: "power2.out" }, 41.5);
+      tl.to("#s5-stat", { scale: 1.04, duration: 2.0, yoyo: true, repeat: 1, ease: "sine.inOut" }, 43.0);
+
+      // Exit Scene 5
+      tl.to("#scene-5", { opacity: 0, scale: 0.94, duration: 0.5, ease: "power2.in" }, 47.0);
+      tl.set("#scene-5", { visibility: "hidden" }, 47.5);
+
+      // ================= SCENE 6 (47.5s - 60.0s) =================
+      tl.set("#scene-6", { opacity: 1, visibility: "visible" }, 47.5);
+      tl.from("#s6-logo", { scale: 0.6, rotateZ: -10, opacity: 0, duration: 1.0, ease: "back.out(2)" }, 47.8);
+      tl.to("#s6-halo", { scale: 1.4, opacity: 0.9, duration: 2.0, yoyo: true, repeat: -1, ease: "sine.inOut" }, 48.0);
+      tl.from("#s6-brand-name", { y: 30, opacity: 0, duration: 0.8, ease: "power3.out" }, 48.4);
+      tl.from("#s6-tagline", { y: 20, opacity: 0, duration: 0.8, ease: "power3.out" }, 48.9);
+      tl.from("#s6-cta-card", { scale: 0.85, opacity: 0, duration: 1.1, ease: "back.out(1.5)" }, 49.6);
+      tl.from("#s6-city-pills", { opacity: 0, duration: 1.0, ease: "power2.out" }, 52.0);
+      tl.to("#s6-cta-card", { y: "-=12", duration: 2.5, yoyo: true, repeat: 2, ease: "sine.inOut" }, 53.0);
+
+      // HyperFrames seek protocol
+      window.__hyperframes_seek = function (timeInSeconds) {
+        tl.seek(timeInSeconds, false);
+      };
+    </script>
+  </body>
+</html>

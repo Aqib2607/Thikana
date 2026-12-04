@@ -50,9 +50,18 @@ function applySecurityHeaders(response: Response, request: Request): Response {
   newHeaders.set("X-Content-Type-Options", "nosniff");
   newHeaders.set("Referrer-Policy", "strict-origin-when-cross-origin");
   newHeaders.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(self)");
+
+  const isDev = process.env.NODE_ENV !== "production";
+  const scriptSrc = isDev
+    ? "script-src 'self' 'unsafe-eval' 'unsafe-inline';"
+    : "script-src 'self' 'unsafe-inline';";
+  const connectSrc = isDev
+    ? "connect-src 'self' https: http://localhost:* http://127.0.0.1:* ws: wss:;"
+    : "connect-src 'self' https: wss:;";
+
   newHeaders.set(
     "Content-Security-Policy",
-    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https: wss:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+    `default-src 'self'; ${scriptSrc} style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; frame-src 'self' https://www.openstreetmap.org https://openstreetmap.org; worker-src 'self' blob:; child-src 'self' blob: https://www.openstreetmap.org https://openstreetmap.org; ${connectSrc} frame-ancestors 'none'; base-uri 'self'; form-action 'self';`,
   );
 
   const forwardedProto = request.headers.get("x-forwarded-proto");

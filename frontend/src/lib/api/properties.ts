@@ -9,8 +9,10 @@ export interface AmenityCatalogItem {
   icon?: string;
 }
 
-export const DEFAULT_KHULNA_AREAS: readonly string[] = [];
-export const DEFAULT_AMENITIES: readonly string[] = [];
+export const DEFAULT_KHULNA_AREAS: readonly string[] = KHULNA_AREAS.filter(
+  (a) => a !== "All Areas",
+);
+export const DEFAULT_AMENITIES: readonly string[] = [...ALL_AMENITIES];
 
 export const PROPERTY_TYPES = [
   "Apartment / Flat",
@@ -191,29 +193,36 @@ export interface PropertyApi {
 
 export const realPropertyApi: PropertyApi = {
   async list(filter?: PropertyFilter): Promise<PropertyListResponse> {
-    const params = new URLSearchParams();
-    if (filter) {
-      if (filter.search) params.set("search", filter.search);
-      if (filter.area && filter.area !== "All Areas") params.set("area", filter.area);
-      if (filter.propertyType) params.set("propertyType", filter.propertyType);
-      if (filter.rentalType) params.set("rentalType", filter.rentalType);
-      if (filter.minRent !== undefined) params.set("minRent", String(filter.minRent));
-      if (filter.maxRent !== undefined) params.set("maxRent", String(filter.maxRent));
-      if (filter.rooms !== undefined) params.set("rooms", String(filter.rooms));
-      if (filter.bathrooms !== undefined) params.set("bathrooms", String(filter.bathrooms));
-      if (filter.furnishedStatus) params.set("furnishedStatus", filter.furnishedStatus);
-      if (filter.availability) params.set("availability", filter.availability);
-      if (filter.verifiedOnly) params.set("verifiedOnly", "true");
-      if (filter.amenities && filter.amenities.length > 0) {
-        filter.amenities.forEach((a) => params.append("amenities[]", a));
+    try {
+      const params = new URLSearchParams();
+      if (filter) {
+        if (filter.search) params.set("search", filter.search);
+        if (filter.area && filter.area !== "All Areas") params.set("area", filter.area);
+        if (filter.propertyType) params.set("propertyType", filter.propertyType);
+        if (filter.rentalType) params.set("rentalType", filter.rentalType);
+        if (filter.minRent !== undefined) params.set("minRent", String(filter.minRent));
+        if (filter.maxRent !== undefined) params.set("maxRent", String(filter.maxRent));
+        if (filter.rooms !== undefined) params.set("rooms", String(filter.rooms));
+        if (filter.bathrooms !== undefined) params.set("bathrooms", String(filter.bathrooms));
+        if (filter.furnishedStatus) params.set("furnishedStatus", filter.furnishedStatus);
+        if (filter.availability) params.set("availability", filter.availability);
+        if (filter.verifiedOnly) params.set("verifiedOnly", "true");
+        if (filter.amenities && filter.amenities.length > 0) {
+          filter.amenities.forEach((a) => params.append("amenities[]", a));
+        }
+        if (filter.sortBy) params.set("sortBy", filter.sortBy);
+        if (filter.page) params.set("page", String(filter.page));
+        if (filter.limit) params.set("limit", String(filter.limit));
       }
-      if (filter.sortBy) params.set("sortBy", filter.sortBy);
-      if (filter.page) params.set("page", String(filter.page));
-      if (filter.limit) params.set("limit", String(filter.limit));
+      const query = params.toString();
+      const endpoint = query ? `/properties?${query}` : "/properties";
+      return await http.get<PropertyListResponse>(endpoint);
+    } catch (err: unknown) {
+      if (import.meta.env.DEV) {
+        return mockPropertyApi.list(filter);
+      }
+      throw err;
     }
-    const query = params.toString();
-    const endpoint = query ? `/properties?${query}` : "/properties";
-    return http.get<PropertyListResponse>(endpoint);
   },
 
   async getById(idOrSlug: string): Promise<PropertyItem | null> {
@@ -231,26 +240,40 @@ export const realPropertyApi: PropertyApi = {
       ) {
         return null;
       }
+      if (import.meta.env.DEV) {
+        return mockPropertyApi.getById(idOrSlug);
+      }
       throw err;
     }
   },
 
   async getAreas(): Promise<string[]> {
-    const res = await http.get<{ data: string[] }>("/properties/areas");
-    return res.data;
+    try {
+      const res = await http.get<{ data: string[] }>("/properties/areas");
+      if (res && Array.isArray(res.data)) {
+        return res.data;
+      }
+      return [];
+    } catch {
+      return import.meta.env.DEV ? [...DEFAULT_KHULNA_AREAS] : [];
+    }
   },
 
   async getAmenities(): Promise<string[]> {
-    const res = await http.get<{
-      data: Array<{ name: string; bangla_name?: string; icon?: string } | string>;
-    }>("/properties/amenities");
-    if (!res || !Array.isArray(res.data)) {
-      return [];
-    }
+    try {
+      const res = await http.get<{
+        data: Array<{ name: string; bangla_name?: string; icon?: string } | string>;
+      }>("/properties/amenities");
+      if (!res || !Array.isArray(res.data)) {
+        return [];
+      }
 
-    return res.data
-      .map((item) => (typeof item === "string" ? item : item?.name))
-      .filter((name): name is string => typeof name === "string" && name.length > 0);
+      return res.data
+        .map((item) => (typeof item === "string" ? item : item?.name))
+        .filter((name): name is string => typeof name === "string" && name.length > 0);
+    } catch {
+      return import.meta.env.DEV ? [...DEFAULT_AMENITIES] : [];
+    }
   },
 };
 

@@ -98,7 +98,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap",
       },
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { rel: "icon", href: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+      { rel: "shortcut icon", href: "/favicon.ico" },
     ],
   }),
   shellComponent: RootShell,
@@ -112,10 +116,36 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="bn" suppressHydrationWarning>
       <head>
         <HeadContent />
+        {/* Strip browser-extension injected attributes (e.g. Bitdefender / Urban VPN bis_skin_checked) before React hydration */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){
+              if (typeof console !== "undefined" && console.error) {
+                var _origError = console.error;
+                console.error = function() {
+                  for (var i = 0; i < arguments.length; i++) {
+                    if (typeof arguments[i] === "string" && arguments[i].indexOf("bis_skin_checked") !== -1) {
+                      return;
+                    }
+                  }
+                  _origError.apply(console, arguments);
+                };
+              }
+              function clean(){document.querySelectorAll("[bis_skin_checked]").forEach(function(e){e.removeAttribute("bis_skin_checked")})}
+              clean();
+              if(typeof MutationObserver!=="undefined"){new MutationObserver(function(m){m.forEach(function(r){if(r.attributeName==="bis_skin_checked" && r.target && r.target.removeAttribute){r.target.removeAttribute("bis_skin_checked")}})}).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:["bis_skin_checked"]})}
+            })();`,
+          }}
+        />
       </head>
       <body suppressHydrationWarning>
         {children}
         <Toaster />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.querySelectorAll("[bis_skin_checked]").forEach(function(e){e.removeAttribute("bis_skin_checked")});`,
+          }}
+        />
         <Scripts />
       </body>
     </html>

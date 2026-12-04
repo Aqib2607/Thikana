@@ -1,0 +1,298 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 483 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Thikana\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 60,
+    "samples": [
+      3.333,
+      10,
+      16.667,
+      23.333,
+      30,
+      36.667,
+      43.333,
+      50,
+      56.667
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      3.333,
+      16.667,
+      30,
+      43.333,
+      56.667
+    ],
+    "checked": 32,
+    "passed": 32
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 20 text elements stay under it for 0.5 s or more, the smallest \"সরাসরি রিডিং ও বিলের স্বচ্ছতা\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "সরাসরি রিডিং ও বিলের স্বচ্ছতা",
+        "selector": "#s4-item-1 > div:nth-of-type(2) > p:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 652.96,
+          "y": 898,
+          "width": 245.28,
+          "height": 36
+        },
+        "time": 28.75,
+        "times": [
+          0,
+          5.75,
+          6.625,
+          7.75,
+          9,
+          10.375,
+          13.875,
+          15.75,
+          17.25,
+          27.375,
+          28.75,
+          30,
+          31.125,
+          32.375,
+          38.375,
+          40.375,
+          41.75,
+          43.125,
+          50.25,
+          52.25
+        ],
+        "fontPx": 21.57,
+        "floorPx": 28,
+        "seconds": 9.25,
+        "elements": [
+          {
+            "selector": "#s4-item-1 > div:nth-of-type(2) > p:nth-of-type(1)",
+            "text": "সরাসরি রিডিং ও বিলের স্বচ্ছতা",
+            "fontPx": 21.57,
+            "time": 28.75,
+            "seconds": 9.25
+          },
+          {
+            "selector": "#s4-item-2 > div:nth-of-type(2) > p:nth-of-type(1)",
+            "text": "নিয়মিত সরবরাহ শতভাগ নিশ্চিত",
+            "fontPx": 21.57,
+            "time": 30,
+            "seconds": 8
+          },
+          {
+            "selector": "#s4-item-3 > div:nth-of-type(2) > p:nth-of-type(1)",
+            "text": "ছাত্র ও পরিবার উভয়ের জন্য নিরাপদ",
+            "fontPx": 21.57,
+            "time": 31.125,
+            "seconds": 6.875
+          },
+          {
+            "selector": "#s4-item-4 > div:nth-of-type(2) > p:nth-of-type(1)",
+            "text": "বাস্তব ছবি ও সম্পূর্ণ সত্য তথ্য",
+            "fontPx": 21.57,
+            "time": 32.375,
+            "seconds": 5.625
+          },
+          {
+            "selector": "#s5-card-1 > p:nth-of-type(1)",
+            "text": "প্ল্যাটফর্ম থেকেই বাড়িওয়ালার সাথে সরাসরি কথা বলে বাসা ফাইনাল করুন",
+            "fontPx": 23.53,
+            "time": 40.375,
+            "seconds": 7.625
+          },
+          {
+            "selector": "#s5-card-2 > p:nth-of-type(1)",
+            "text": "ভাড়াটিয়া ও বাড়িওয়ালা উভয়ের জন্যই শতভাগ নিরাপদ ও বিশ্বস্ত ব্যবস্থা",
+            "fontPx": 23.53,
+            "time": 41.75,
+            "seconds": 6.25
+          },
+          {
+            "selector": "#s5-card-3 > p:nth-of-type(1)",
+            "text": "যা দেখবেন, ঠিক সেটাই পাবেন — বাড়তি কোনো ফি নয়",
+            "fontPx": 23.53,
+            "time": 43.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#s2-solve-pill > span:nth-of-type(1)",
+            "text": "এবার বাসা খোঁজার এই যন্ত্রণা পুরোপুরি বন্ধ!",
+            "fontPx": 24.44,
+            "time": 10.375,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#s6-cta-card > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "হটলাইন ও প্রি-রেজিস্ট্রেশন অনুসন্ধান চালু রয়েছে",
+            "fontPx": 24.81,
+            "time": 50.25,
+            "seconds": 9.75
+          },
+          {
+            "selector": "#s1-badge > span:nth-of-type(1)",
+            "text": "খুলনায় বাসা খোঁজার ভোগান্তি?",
+            "fontPx": 25.49,
+            "time": 0,
+            "seconds": 5.5
+          },
+          {
+            "selector": "#s2-badge > span:nth-of-type(1)",
+            "text": "বাসা খোঁজার ৩টি চেনা সংকট",
+            "fontPx": 25.49,
+            "time": 5.75,
+            "seconds": 7.75
+          },
+          {
+            "selector": "#s2-card-1 > div:nth-of-type(2) > p:nth-of-type(1)",
+            "text": "বাসা দেখার আগেই ভিজিট ফি ও দালালের অযৌক্তিক চার্জ",
+            "fontPx": 25.49,
+            "time": 6.625,
+            "seconds": 6.875
+          },
+          {
+            "selector": "#s2-card-2 > div:nth-of-type(2) > p:nth-of-type(1)",
+            "text": "বিজ্ঞাপনে একরকম, কিন্তু সরাসরি গিয়ে সম্পূর্ণ বিপরীত দৃশ্য",
+            "fontPx": 25.49,
+            "time": 7.75,
+            "seconds": 5.75
+          },
+          {
+            "selector": "#s2-card-3 > div:nth-of-type(2) > p:nth-of-type(1)",
+            "text": "খুলনার গলিপথে ঘুরেও সঠিক বাসার হদিস না পাওয়া",
+            "fontPx": 25.49,
+            "time": 9,
+            "seconds": 4.5
+          },
+          {
+            "selector": "#s3-header > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "খুলনার প্রথম ভেরিফায়েড রেন্টাল প্ল্যাটফর্ম",
+            "fontPx": 25.49,
+            "time": 13.875,
+            "seconds": 13.125
+          },
+          {
+            "selector": "#s3-tag-1 > span:nth-of-type(1)",
+            "text": "কুয়েট ও খুলনা বিশ্ববিদ্যালয় জোন",
+            "fontPx": 25.49,
+            "time": 15.75,
+            "seconds": 11.25
+          },
+          {
+            "selector": "#s3-tag-2 > span:nth-of-type(1)",
+            "text": "মেস, ব্যাচেলর ও ফ্ল্যাট",
+            "fontPx": 25.49,
+            "time": 17.25,
+            "seconds": 9.75
+          },
+          {
+            "selector": "#s4-badge > span:nth-of-type(1)",
+            "text": "৮-পয়েন্ট ফিজিক্যাল ভেরিফিকেশন",
+            "fontPx": 25.49,
+            "time": 27.375,
+            "seconds": 10.625
+          },
+          {
+            "selector": "#s5-badge > span:nth-of-type(1)",
+            "text": "১০০% ব্রোকার কমিশন মুক্ত",
+            "fontPx": 25.49,
+            "time": 38.375,
+            "seconds": 9.625
+          },
+          {
+            "selector": "#s6-city-badge",
+            "text": "খুলনা • কুয়েট • গল্লামারী • সোনাডাঙ্গা • বয়রা",
+            "fontPx": 26,
+            "time": 52.25,
+            "seconds": 7.75
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 480
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

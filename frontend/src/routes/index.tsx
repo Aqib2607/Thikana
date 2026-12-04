@@ -30,7 +30,7 @@ import {
 import { AppShell } from "@/components/layout/AppShell";
 import { PropertyCard } from "@/components/property/PropertyCard";
 import { MOCK_PROPERTIES } from "@/lib/api/mock/properties";
-import { propertyApi, PROPERTY_TYPES } from "@/lib/api/properties";
+import { propertyApi, PROPERTY_TYPES, DEFAULT_KHULNA_AREAS } from "@/lib/api/properties";
 import { tenantApi } from "@/lib/api/tenant";
 import { translateArea, translatePropertyType, toBnNumber } from "@/lib/i18n";
 import { useAuth } from "@/lib/auth";
@@ -180,7 +180,7 @@ const COLLECTIONS = [
   {
     key: "col_hostel",
     type: "hostel",
-    img: "https://images.unsplash.com/photo-1540518614846-7ede433c4ef0?auto=format&fit=crop&w=800&q=80",
+    img: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=800&q=80",
   },
   {
     key: "col_sublet",
@@ -274,7 +274,10 @@ function Index() {
     queryFn: () => propertyApi.getAreas(),
     staleTime: 1000 * 60 * 30,
   });
-  const activeAreas = catalogAreas;
+  const activeAreas =
+    catalogAreas && catalogAreas.length > 0
+      ? catalogAreas
+      : (DEFAULT_KHULNA_AREAS as string[]);
 
   const { data: featuredData, isLoading: featuredLoading } = useQuery({
     queryKey: ["featuredProperties"],
@@ -434,7 +437,7 @@ function Index() {
             <MotionReveal variant="fadeUp" delay={360} duration={550}>
               <div className="mt-10 rounded-3xl bg-glass-card p-4 sm:p-6 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.08)] transition-all duration-300 hover:border-foreground/20">
                 <form onSubmit={handleSearch} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  <label className="grid gap-1.5 text-xs font-semibold text-foreground">
+                  <label htmlFor="hero-search-area" className="grid gap-1.5 text-xs font-semibold text-foreground">
                     <span className="flex items-center justify-between">
                       <span className="flex items-center gap-1.5">
                         <MapPin className="h-3.5 w-3.5 text-muted-foreground" />
@@ -452,6 +455,8 @@ function Index() {
                       )}
                     </span>
                     <select
+                      id="hero-search-area"
+                      name="area"
                       value={selectedArea}
                       onChange={(e) => setSelectedArea(e.target.value)}
                       disabled={areasLoading}
@@ -470,12 +475,14 @@ function Index() {
                     </select>
                   </label>
 
-                  <label className="grid gap-1.5 text-xs font-semibold text-foreground">
+                  <label htmlFor="hero-search-type" className="grid gap-1.5 text-xs font-semibold text-foreground">
                     <span className="flex items-center gap-1.5">
                       <Home className="h-3.5 w-3.5 text-muted-foreground" />
                       {t("properties.propertyType")}
                     </span>
                     <select
+                      id="hero-search-type"
+                      name="propertyType"
                       value={selectedType}
                       onChange={(e) => setSelectedType(e.target.value)}
                       className="h-11 w-full rounded-full border border-border bg-background px-4 text-xs font-medium text-foreground transition-all duration-180 focus:border-primary/50 focus:ring-2 focus:ring-primary/10 focus-visible:outline-none cursor-pointer"
@@ -489,12 +496,14 @@ function Index() {
                     </select>
                   </label>
 
-                  <label className="grid gap-1.5 text-xs font-semibold text-foreground">
+                  <label htmlFor="hero-search-budget" className="grid gap-1.5 text-xs font-semibold text-foreground">
                     <span className="flex items-center gap-1.5">
                       <SlidersHorizontal className="h-3.5 w-3.5 text-muted-foreground" />
                       {t("properties.monthlyBudget")}
                     </span>
                     <input
+                      id="hero-search-budget"
+                      name="maxBudget"
                       type="number"
                       min={0}
                       step={500}
@@ -1707,10 +1716,13 @@ function Index() {
                 ) : (
                   <form onSubmit={handleInquirySubmit} className="mt-6 space-y-4">
                     <div>
-                      <label className="block text-xs font-semibold text-foreground mb-1">
+                      <label htmlFor="inquiry-name" className="block text-xs font-semibold text-foreground mb-1">
                         {t("home.yourName")}
                       </label>
                       <input
+                        id="inquiry-name"
+                        name="name"
+                        autoComplete="name"
                         required
                         type="text"
                         placeholder={t("home.namePlaceholder")}
@@ -1722,10 +1734,13 @@ function Index() {
 
                     <div className="grid gap-3 sm:grid-cols-2">
                       <div>
-                        <label className="block text-xs font-semibold text-foreground mb-1">
+                        <label htmlFor="inquiry-phone" className="block text-xs font-semibold text-foreground mb-1">
                           {t("home.mobilePhone")}
                         </label>
                         <input
+                          id="inquiry-phone"
+                          name="phone"
+                          autoComplete="tel"
                           required
                           type="tel"
                           placeholder="017XXXXXXXX"
@@ -1735,10 +1750,12 @@ function Index() {
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-foreground mb-1">
+                        <label htmlFor="inquiry-area" className="block text-xs font-semibold text-foreground mb-1">
                           {t("home.preferredArea")}
                         </label>
                         <select
+                          id="inquiry-area"
+                          name="preferredArea"
                           value={inquiryArea}
                           onChange={(e) => setInquiryArea(e.target.value)}
                           className="h-11 w-full rounded-full border border-border bg-background px-4 text-xs text-foreground focus-visible:outline-2 focus-visible:outline-ring"
@@ -1755,10 +1772,12 @@ function Index() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-foreground mb-1">
+                      <label htmlFor="inquiry-budget" className="block text-xs font-semibold text-foreground mb-1">
                         {t("home.maxBudgetLabel")}
                       </label>
                       <input
+                        id="inquiry-budget"
+                        name="budget"
                         type="number"
                         placeholder="e.g. 10000"
                         value={inquiryBudget}
@@ -1768,10 +1787,12 @@ function Index() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-foreground mb-1">
+                      <label htmlFor="inquiry-requirements" className="block text-xs font-semibold text-foreground mb-1">
                         {t("home.specificRequirementsLabel")}
                       </label>
                       <textarea
+                        id="inquiry-requirements"
+                        name="requirements"
                         rows={3}
                         placeholder={t("home.specificRequirementsPlaceholder")}
                         value={inquiryNote}

@@ -22,7 +22,7 @@ export async function httpRequest<T>(endpoint: string, options: RequestInit = {}
   const url = `${baseUrl.replace(/\/+$/, "")}${normalizedEndpoint}`;
 
   const headers: Record<string, string> = {
-    Accept: "application/json",
+    Accept: "application/json, text/plain, */*",
     ...((options.headers as Record<string, string>) || {}),
   };
 
