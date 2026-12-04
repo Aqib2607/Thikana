@@ -59,7 +59,7 @@ class FrontendRoutingTest extends TestCase
             '<!DOCTYPE html>',
             '<html lang="bn">',
             '<head>',
-            '<meta charset="utf-8">',
+            '<meta charSet="utf-8"/>',
             '<title>খুলনায় বাসা ও মেস ভাড়া খুঁজুন | ঠিকানা — Thikana</title>',
             '<link rel="canonical" href="https://amrthikana.onrender.com/" />',
             '<meta property="og:url" content="https://amrthikana.onrender.com/" />',
@@ -253,5 +253,29 @@ class FrontendRoutingTest extends TestCase
             'mode' => 'backend-only',
             'service' => 'Thikana API',
         ]);
+    }
+
+    public function test_static_frontend_and_assets_are_stateless_and_publicly_cacheable(): void
+    {
+        $htmlResponse = $this->get('/');
+        $htmlResponse->assertStatus(200);
+        $this->assertStringContainsString('public', (string) $htmlResponse->headers->get('Cache-Control'));
+        $this->assertStringNotContainsString('private', (string) $htmlResponse->headers->get('Cache-Control'));
+        $this->assertEmpty($htmlResponse->headers->getCookies());
+        $this->assertGreaterThan(0, (int) $htmlResponse->headers->get('Content-Length'));
+        $htmlContent = (string) $htmlResponse->getContent();
+        $this->assertStringContainsString('<meta charset="utf-8"', $htmlContent);
+        $this->assertStringNotContainsString('<meta charSet="utf-8"', $htmlContent);
+
+        $headResponse = $this->call('HEAD', '/');
+        $headResponse->assertStatus(200);
+        $this->assertStringContainsString('public', (string) $headResponse->headers->get('Cache-Control'));
+        $this->assertEmpty($headResponse->headers->getCookies());
+
+        $ogResponse = $this->get('/og-preview.jpg');
+        $ogResponse->assertStatus(200);
+        $this->assertStringContainsString('image/jpeg', (string) $ogResponse->headers->get('Content-Type'));
+        $this->assertStringContainsString('public', (string) $ogResponse->headers->get('Cache-Control'));
+        $this->assertEmpty($ogResponse->headers->getCookies());
     }
 }

@@ -222,6 +222,7 @@ class FrontendGatewayController extends Controller
         $normalizedPath = ($rawPath === '' || $rawPath === '/') ? '/' : '/'.ltrim($rawPath, '/');
         $safePageUrl = htmlspecialchars($origin.$normalizedPath, ENT_QUOTES, 'UTF-8');
 
+        $securedHtml = str_replace('<meta charSet="utf-8"', '<meta charset="utf-8"', $securedHtml);
         $securedHtml = str_replace(
             ['https://amrthikana.onrender.com', 'https://thikana.com.bd'],
             $safeOrigin,
@@ -242,12 +243,13 @@ class FrontendGatewayController extends Controller
 
         return response($securedHtml, 200, [
             'Content-Type' => 'text/html; charset=utf-8',
+            'Content-Length' => (string) strlen($securedHtml),
             'Content-Security-Policy' => $csp,
             'X-Frame-Options' => 'DENY',
             'X-Content-Type-Options' => 'nosniff',
             'Referrer-Policy' => 'strict-origin-when-cross-origin',
             'Permissions-Policy' => 'camera=(), microphone=(), geolocation=(self)',
-            'Cache-Control' => 'no-cache, must-revalidate',
+            'Cache-Control' => 'public, max-age=0, must-revalidate',
         ]);
     }
 
