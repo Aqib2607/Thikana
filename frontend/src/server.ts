@@ -51,7 +51,7 @@ function applySecurityHeaders(response: Response, request: Request): Response {
   newHeaders.set("Referrer-Policy", "strict-origin-when-cross-origin");
   newHeaders.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(self)");
 
-  const isDev = process.env.NODE_ENV !== "production";
+  const isDev = process.env["NODE_ENV"] !== "production";
   const scriptSrc = isDev
     ? "script-src 'self' 'unsafe-eval' 'unsafe-inline';"
     : "script-src 'self' 'unsafe-inline';";

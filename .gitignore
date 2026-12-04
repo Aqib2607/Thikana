@@ -16,6 +16,8 @@ dist-ssr
 frontend/dist-ssr
 .output
 frontend/.output
+.vercel
+frontend/.vercel
 .vinxi
 frontend/.vinxi
 .tanstack/**
