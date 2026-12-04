@@ -5,7 +5,7 @@ services:
   # Serves both the Thikana frontend pages and /api/v1/* on one origin.
   # -------------------------------------------------------------
   - type: web
-    name: thikana-api
+    name: amrthikana
     runtime: docker
     dockerfilePath: Dockerfile
     dockerContext: .
@@ -19,9 +19,9 @@ services:
       - key: APP_DEBUG
         value: "false"
       - key: APP_URL
-        value: https://thikana-api-k2os.onrender.com
+        value: https://amrthikana.onrender.com
       - key: FRONTEND_URL
-        value: https://thikana-api-k2os.onrender.com,https://thikana-demo.vercel.app,https://thikana-web.onrender.com
+        value: https://amrthikana.onrender.com,https://thikana-demo.vercel.app,https://thikana-web.onrender.com
       - key: FRONTEND_MODE
         value: auto
       - key: FRONTEND_BACKEND_ONLY
