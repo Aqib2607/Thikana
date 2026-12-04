@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import i18n from "i18next";
 import { AuthProvider } from "@/lib/auth";
 import { HomepageStructuredData } from "@/components/seo/HomepageStructuredData";
+import { SITE_URL, OG_IMAGE_URL } from "@/lib/site";
 
 vi.mock("@tanstack/react-router", () => ({
   createFileRoute: (path: string) => (config: Record<string, unknown>) => ({
@@ -72,7 +73,7 @@ describe("Thikana Homepage SEO, AEO, and GEO Optimization Suite", () => {
     // 1. Canonical URL
     const canonicalLink = headConfig.links.find((l: { rel: string }) => l.rel === "canonical");
     expect(canonicalLink).toBeDefined();
-    expect(canonicalLink.href).toBe("https://thikana.com.bd/");
+    expect(canonicalLink.href).toBe(`${SITE_URL}/`);
 
     // 2. Title length check (30-65 chars) & topic near beginning
     const titleMeta = headConfig.meta.find((m: { title?: string }) => m.title);
@@ -98,13 +99,14 @@ describe("Thikana Homepage SEO, AEO, and GEO Optimization Suite", () => {
     expect(ogTitle?.content).toBe("খুলনায় বাসা ও মেস ভাড়া খুঁজুন | ঠিকানা");
 
     const ogUrl = headConfig.meta.find((m: { property?: string }) => m.property === "og:url");
-    expect(ogUrl?.content).toBe("https://thikana.com.bd/");
+    expect(ogUrl?.content).toBe(`${SITE_URL}/`);
 
     const ogType = headConfig.meta.find((m: { property?: string }) => m.property === "og:type");
     expect(ogType?.content).toBe("website");
 
     const ogImage = headConfig.meta.find((m: { property?: string }) => m.property === "og:image");
-    expect(ogImage?.content).toContain("images.unsplash.com");
+    expect(ogImage?.content).toBe(OG_IMAGE_URL);
+    expect(ogImage?.content).toContain("/og-preview.jpg");
 
     const ogImageWidth = headConfig.meta.find(
       (m: { property?: string }) => m.property === "og:image:width",
@@ -138,7 +140,7 @@ describe("Thikana Homepage SEO, AEO, and GEO Optimization Suite", () => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const website = graph.find((item: any) => item["@type"] === "WebSite");
     expect(website).toBeDefined();
-    expect(website.url).toBe("https://thikana.com.bd/");
+    expect(website.url).toBe(`${SITE_URL}/`);
     expect(website.potentialAction["@type"]).toBe("SearchAction");
 
     // Organization
@@ -146,7 +148,7 @@ describe("Thikana Homepage SEO, AEO, and GEO Optimization Suite", () => {
     const org = graph.find((item: any) => item["@type"] === "Organization");
     expect(org).toBeDefined();
     expect(org.name).toBe("Thikana");
-    expect(org.url).toBe("https://thikana.com.bd/");
+    expect(org.url).toBe(`${SITE_URL}/`);
     expect(org.areaServed).toBeDefined();
     expect(org.areaServed.name).toBe("Khulna");
     // Ensure knowsAbout topics are present
@@ -160,7 +162,7 @@ describe("Thikana Homepage SEO, AEO, and GEO Optimization Suite", () => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const webapp = graph.find((item: any) => item["@type"] === "WebApplication");
     expect(webapp).toBeDefined();
-    expect(webapp["@id"]).toBe("https://thikana.com.bd/#app");
+    expect(webapp["@id"]).toBe(`${SITE_URL}/#app`);
     expect(webapp.name).toBe("Thikana");
     expect(webapp.applicationCategory).toBe("RealEstateApplication");
     expect(webapp.operatingSystem).toBeUndefined();
@@ -170,19 +172,19 @@ describe("Thikana Homepage SEO, AEO, and GEO Optimization Suite", () => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const breadcrumb = graph.find((item: any) => item["@type"] === "BreadcrumbList");
     expect(breadcrumb).toBeDefined();
-    expect(breadcrumb.itemListElement[0].item).toBe("https://thikana.com.bd/");
+    expect(breadcrumb.itemListElement[0].item).toBe(`${SITE_URL}/`);
 
     // WebPage
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const webpage = graph.find((item: any) => item["@type"] === "WebPage");
     expect(webpage).toBeDefined();
-    expect(webpage.url).toBe("https://thikana.com.bd/");
-    expect(webpage.isPartOf["@id"]).toBe("https://thikana.com.bd/#website");
+    expect(webpage.url).toBe(`${SITE_URL}/`);
+    expect(webpage.isPartOf["@id"]).toBe(`${SITE_URL}/#website`);
     expect(webpage.about).toEqual([
-      { "@id": "https://thikana.com.bd/#organization" },
-      { "@id": "https://thikana.com.bd/#app" },
+      { "@id": `${SITE_URL}/#organization` },
+      { "@id": `${SITE_URL}/#app` },
     ]);
-    expect(webpage.breadcrumb["@id"]).toBe("https://thikana.com.bd/#breadcrumb");
+    expect(webpage.breadcrumb["@id"]).toBe(`${SITE_URL}/#breadcrumb`);
 
     // FAQPage
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

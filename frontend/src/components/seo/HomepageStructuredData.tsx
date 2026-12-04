@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { SITE_URL } from "@/lib/site";
 
 const FAQ_IDS = ["faq_1", "faq_2", "faq_3", "faq_4", "faq_5", "faq_6", "faq_7", "faq_8"] as const;
 
@@ -12,8 +13,8 @@ export function HomepageStructuredData() {
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": "https://thikana.com.bd/#website",
-        url: "https://thikana.com.bd/",
+        "@id": `${SITE_URL}/#website`,
+        url: `${SITE_URL}/`,
         name: "Thikana",
         description: t("home.seoDescription"),
         inLanguage: langCode,
@@ -21,17 +22,17 @@ export function HomepageStructuredData() {
           "@type": "SearchAction",
           target: {
             "@type": "EntryPoint",
-            urlTemplate: "https://thikana.com.bd/properties?search={search_term_string}",
+            urlTemplate: `${SITE_URL}/properties?search={search_term_string}`,
           },
           "query-input": "required name=search_term_string",
         },
       },
       {
         "@type": "Organization",
-        "@id": "https://thikana.com.bd/#organization",
+        "@id": `${SITE_URL}/#organization`,
         name: "Thikana",
-        url: "https://thikana.com.bd/",
-        logo: "https://thikana.com.bd/logo.png",
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/logo.png`,
         description: t("home.seoDescription"),
         areaServed: {
           "@type": "AdministrativeArea",
@@ -46,54 +47,54 @@ export function HomepageStructuredData() {
       },
       {
         "@type": "WebApplication",
-        "@id": "https://thikana.com.bd/#app",
+        "@id": `${SITE_URL}/#app`,
         name: "Thikana",
-        url: "https://thikana.com.bd/",
+        url: `${SITE_URL}/`,
         applicationCategory: "RealEstateApplication",
         inLanguage: langCode,
         isPartOf: {
-          "@id": "https://thikana.com.bd/#website",
+          "@id": `${SITE_URL}/#website`,
         },
       },
       {
         "@type": "BreadcrumbList",
-        "@id": "https://thikana.com.bd/#breadcrumb",
+        "@id": `${SITE_URL}/#breadcrumb`,
         itemListElement: [
           {
             "@type": "ListItem",
             position: 1,
             name: isBn ? "হোম" : "Home",
-            item: "https://thikana.com.bd/",
+            item: `${SITE_URL}/`,
           },
         ],
       },
       {
         "@type": "WebPage",
-        "@id": "https://thikana.com.bd/#webpage",
-        url: "https://thikana.com.bd/",
+        "@id": `${SITE_URL}/#webpage`,
+        url: `${SITE_URL}/`,
         name: t("home.seoTitle"),
         description: t("home.seoDescription"),
         breadcrumb: {
-          "@id": "https://thikana.com.bd/#breadcrumb",
+          "@id": `${SITE_URL}/#breadcrumb`,
         },
         isPartOf: {
-          "@id": "https://thikana.com.bd/#website",
+          "@id": `${SITE_URL}/#website`,
         },
         about: [
           {
-            "@id": "https://thikana.com.bd/#organization",
+            "@id": `${SITE_URL}/#organization`,
           },
           {
-            "@id": "https://thikana.com.bd/#app",
+            "@id": `${SITE_URL}/#app`,
           },
         ],
         inLanguage: langCode,
       },
       {
         "@type": "FAQPage",
-        "@id": "https://thikana.com.bd/#faq",
+        "@id": `${SITE_URL}/#faq`,
         isPartOf: {
-          "@id": "https://thikana.com.bd/#webpage",
+          "@id": `${SITE_URL}/#webpage`,
         },
         mainEntity: FAQ_IDS.map((id) => ({
           "@type": "Question",

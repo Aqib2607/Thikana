@@ -2,19 +2,93 @@
 
 namespace Tests\Feature;
 
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
 use Tests\TestCase;
 
 class FrontendRoutingTest extends TestCase
 {
+    private ?string $temporaryStaticDir = null;
+
     protected function setUp(): void
     {
         parent::setUp();
-        // Point static_dir to the built frontend output for deterministic testing
+
+        $builtDir = realpath(base_path('../frontend/.output/public'));
+        $staticDir = ($builtDir !== false && is_file($builtDir.'/index.html'))
+            ? $builtDir
+            : $this->createTemporaryStaticFixture();
+
+        // Point static_dir to built frontend output or a self-contained fixture (e.g. CI without Node build)
         config([
             'frontend.mode' => 'auto',
             'frontend.backend_only' => false,
-            'frontend.static_dir' => realpath(base_path('../frontend/.output/public')) ?: base_path('../frontend/.output/public'),
+            'frontend.static_dir' => $staticDir,
         ]);
+    }
+
+    protected function tearDown(): void
+    {
+        if ($this->temporaryStaticDir !== null && is_dir($this->temporaryStaticDir)) {
+            $iterator = new RecursiveIteratorIterator(
+                new RecursiveDirectoryIterator($this->temporaryStaticDir, RecursiveDirectoryIterator::SKIP_DOTS),
+                RecursiveIteratorIterator::CHILD_FIRST
+            );
+
+            foreach ($iterator as $item) {
+                if ($item->isDir()) {
+                    @rmdir($item->getPathname());
+                } else {
+                    @unlink($item->getPathname());
+                }
+            }
+
+            @rmdir($this->temporaryStaticDir);
+            $this->temporaryStaticDir = null;
+        }
+
+        parent::tearDown();
+    }
+
+    private function createTemporaryStaticFixture(): string
+    {
+        $dir = sys_get_temp_dir().'/thikana_frontend_fixture_'.uniqid('', true);
+        mkdir($dir.'/assets', 0755, true);
+
+        file_put_contents($dir.'/index.html', implode("\n", [
+            '<!DOCTYPE html>',
+            '<html lang="bn">',
+            '<head>',
+            '<meta charset="utf-8">',
+            '<title>খুলনায় বাসা ও মেস ভাড়া খুঁজুন | ঠিকানা — Thikana</title>',
+            '<link rel="canonical" href="https://amrthikana.onrender.com/" />',
+            '<meta property="og:url" content="https://amrthikana.onrender.com/" />',
+            '<meta property="og:image" content="https://amrthikana.onrender.com/og-preview.jpg" />',
+            '<meta name="twitter:image" content="https://amrthikana.onrender.com/og-preview.jpg" />',
+            '<link rel="stylesheet" href="/assets/app-test.css" />',
+            '</head>',
+            '<body>',
+            '<div id="root">Thikana</div>',
+            '<script type="module" src="/assets/app-test.js"></script>',
+            '</body>',
+            '</html>',
+        ]));
+
+        // Minimal valid 1x1 ICO and 1x1 JPEG payloads so extension and magic-byte detectors both succeed
+        file_put_contents(
+            $dir.'/favicon.ico',
+            base64_decode('AAABAAEAAQEAAAEAIAAwAAAAFgAAACgAAAABAAAAAgAAAAEAIAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP///wAAAAAA')
+        );
+        file_put_contents(
+            $dir.'/og-preview.jpg',
+            base64_decode('/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=')
+        );
+        file_put_contents($dir.'/assets/app-test.css', "body { margin: 0; }\n");
+        file_put_contents($dir.'/assets/app-test.js', "console.log('thikana');\n");
+
+        $this->temporaryStaticDir = $dir;
+
+        return $dir;
     }
 
     public function test_root_url_routes_to_frontend_gateway(): void
@@ -94,21 +168,22 @@ class FrontendRoutingTest extends TestCase
 
     public function test_existing_static_assets_are_served_with_correct_mime_types(): void
     {
-        // Favicon exists in .output/public
         $response = $this->get('/favicon.ico');
-        if ($response->getStatusCode() === 200) {
-            $this->assertStringContainsString('image/x-icon', (string) $response->headers->get('Content-Type'));
-        }
+        $response->assertStatus(200);
+        $this->assertStringContainsString('image/x-icon', (string) $response->headers->get('Content-Type'));
 
-        // Check CSS bundle if present
+        $ogResponse = $this->get('/og-preview.jpg');
+        $ogResponse->assertStatus(200);
+        $this->assertStringContainsString('image/jpeg', (string) $ogResponse->headers->get('Content-Type'));
+
         $staticDir = (string) config('frontend.static_dir');
         $cssFiles = glob($staticDir.'/assets/*.css');
-        if (! empty($cssFiles)) {
-            $cssRelative = '/assets/'.basename($cssFiles[0]);
-            $cssResponse = $this->get($cssRelative);
-            $cssResponse->assertStatus(200);
-            $this->assertStringContainsString('text/css', (string) $cssResponse->headers->get('Content-Type'));
-        }
+        $this->assertNotEmpty($cssFiles);
+
+        $cssRelative = '/assets/'.basename($cssFiles[0]);
+        $cssResponse = $this->get($cssRelative);
+        $cssResponse->assertStatus(200);
+        $this->assertStringContainsString('text/css', (string) $cssResponse->headers->get('Content-Type'));
     }
 
     public function test_missing_static_assets_return_404_not_html(): void

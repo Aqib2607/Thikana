@@ -38,16 +38,22 @@ import { MotionReveal } from "@/components/motion/MotionReveal";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { ImageMaskReveal } from "@/components/motion/ImageMaskReveal";
 import { HomepageStructuredData } from "@/components/seo/HomepageStructuredData";
+import {
+  OG_IMAGE_ALT,
+  OG_IMAGE_URL,
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    links: [{ rel: "canonical", href: "https://thikana.com.bd/" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
     meta: [
-      { title: "খুলনায় বাসা ও মেস ভাড়া খুঁজুন | ঠিকানা" },
+      { title: SITE_TITLE },
       {
         name: "description",
-        content:
-          "Discover verified rental flats, bachelor rooms, student messes, and sublets across Khulna. 6-factor matching, side-by-side comparison, and direct landlord visits.",
+        content: SITE_DESCRIPTION,
       },
       {
         name: "robots",
@@ -56,42 +62,46 @@ export const Route = createFileRoute("/")({
       { property: "og:site_name", content: "Thikana" },
       {
         property: "og:title",
-        content: "খুলনায় বাসা ও মেস ভাড়া খুঁজুন | ঠিকানা",
+        content: SITE_TITLE,
       },
       {
         property: "og:description",
-        content:
-          "Discover verified rental flats, bachelor rooms, student messes, and sublets across Khulna. 6-factor matching, side-by-side comparison, and direct landlord visits.",
+        content: SITE_DESCRIPTION,
       },
-      { property: "og:url", content: "https://thikana.com.bd/" },
+      { property: "og:url", content: `${SITE_URL}/` },
       { property: "og:type", content: "website" },
       {
         property: "og:image",
-        content:
-          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&h=630&q=80",
+        content: OG_IMAGE_URL,
       },
+      {
+        property: "og:image:secure_url",
+        content: OG_IMAGE_URL,
+      },
+      { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       {
         property: "og:image:alt",
-        content:
-          "Thikana verified residential rental housing and student mess in Khulna, Bangladesh",
+        content: OG_IMAGE_ALT,
       },
       { property: "og:locale", content: "bn_BD" },
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
-        content: "খুলনায় বাসা ও মেস ভাড়া খুঁজুন | ঠিকানা",
+        content: SITE_TITLE,
       },
       {
         name: "twitter:description",
-        content:
-          "Discover verified rental flats, bachelor rooms, student messes, and sublets across Khulna. 6-factor matching, side-by-side comparison, and direct landlord visits.",
+        content: SITE_DESCRIPTION,
       },
       {
         name: "twitter:image",
-        content:
-          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&h=630&q=80",
+        content: OG_IMAGE_URL,
+      },
+      {
+        name: "twitter:image:alt",
+        content: OG_IMAGE_ALT,
       },
     ],
   }),

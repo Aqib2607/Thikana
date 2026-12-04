@@ -212,6 +212,32 @@ class FrontendGatewayController extends Controller
             $securedHtml = $html;
         }
 
+        // Align Open Graph / canonical URLs dynamically to the live request origin & route
+        $origin = $request->getSchemeAndHttpHost();
+        if (app()->isProduction() && str_starts_with((string) config('app.url'), 'https://')) {
+            $origin = preg_replace('/^http:\/\//i', 'https://', $origin) ?? $origin;
+        }
+        $safeOrigin = htmlspecialchars($origin, ENT_QUOTES, 'UTF-8');
+        $rawPath = $request->path();
+        $normalizedPath = ($rawPath === '' || $rawPath === '/') ? '/' : '/'.ltrim($rawPath, '/');
+        $safePageUrl = htmlspecialchars($origin.$normalizedPath, ENT_QUOTES, 'UTF-8');
+
+        $securedHtml = str_replace(
+            ['https://amrthikana.onrender.com', 'https://thikana.com.bd'],
+            $safeOrigin,
+            $securedHtml
+        );
+        $securedHtml = preg_replace(
+            '/(<link\s+rel=["\']canonical["\']\s+href=["\'])([^"\']*)(["\'])/i',
+            '$1'.$safePageUrl.'$3',
+            $securedHtml
+        ) ?? $securedHtml;
+        $securedHtml = preg_replace(
+            '/(<meta\s+property=["\']og:url["\']\s+content=["\'])([^"\']*)(["\'])/i',
+            '$1'.$safePageUrl.'$3',
+            $securedHtml
+        ) ?? $securedHtml;
+
         $csp = "default-src 'self'; script-src 'self' 'nonce-{$nonce}' 'sha256-7T/FUXIAyHDjFHcW7oz6/ZitXke0/3QU+rwq7K0sytI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com https:; frame-src 'self' https://www.openstreetmap.org; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';";
 
         return response($securedHtml, 200, [
