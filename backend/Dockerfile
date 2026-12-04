@@ -25,6 +25,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 
 # Install system dependencies, Nginx, gettext (for envsubst), and Supervisor
 RUN apk update && apk add --no-cache \
+    ca-certificates \
     nginx \
     supervisor \
     gettext \
@@ -69,7 +70,8 @@ COPY docker/nginx.conf /etc/nginx/nginx.conf.template
 COPY docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 
-RUN chmod +x /usr/local/bin/entrypoint.sh
+RUN sed -i 's/\r$//' /usr/local/bin/entrypoint.sh \
+    && chmod +x /usr/local/bin/entrypoint.sh
 
 EXPOSE 10000
 
