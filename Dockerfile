@@ -37,6 +37,8 @@ RUN composer dump-autoload --optimize --no-dev --no-interaction
 # Stage 3: Production PHP-FPM + Nginx container serving both API and built frontend
 FROM php:8.4-fpm-alpine
 
+ENV DEBIAN_FRONTEND=noninteractive
+
 RUN apk add --no-cache \
         nginx \
         supervisor \
@@ -47,13 +49,16 @@ RUN apk add --no-cache \
         libjpeg-turbo \
         freetype \
         libzip \
+        libxml2 \
         oniguruma \
     && apk add --no-cache --virtual .build-deps \
         $PHPIZE_DEPS \
+        curl-dev \
         libpng-dev \
         libjpeg-turbo-dev \
         freetype-dev \
         libzip-dev \
+        libxml2-dev \
         oniguruma-dev \
         linux-headers \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
@@ -63,10 +68,17 @@ RUN apk add --no-cache \
         exif \
         pcntl \
         bcmath \
+        xml \
+        curl \
+        fileinfo \
         gd \
         zip \
         opcache \
     && apk del .build-deps \
+    && mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
+    && sed -i 's/upload_max_filesize = 2M/upload_max_filesize = 20M/g' "$PHP_INI_DIR/php.ini" \
+    && sed -i 's/post_max_size = 8M/post_max_size = 25M/g' "$PHP_INI_DIR/php.ini" \
+    && sed -i 's/memory_limit = 128M/memory_limit = 256M/g' "$PHP_INI_DIR/php.ini" \
     && mkdir -p /run/nginx /var/log/supervisor /var/www/frontend/.output/public
 
 WORKDIR /var/www/html

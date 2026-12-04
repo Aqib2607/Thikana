@@ -24,7 +24,9 @@ return [
     | and index.html. Defaults to frontend/.output/public.
     |
     */
-    'static_dir' => env('FRONTEND_STATIC_DIR', realpath(base_path('../frontend/.output/public')) ?: base_path('../frontend/.output/public')),
+    'static_dir' => ($staticDir = env('FRONTEND_STATIC_DIR')) !== null && $staticDir !== ''
+        ? $staticDir
+        : (realpath(base_path('../frontend/.output/public')) ?: base_path('../frontend/.output/public')),
 
     /*
     |--------------------------------------------------------------------------
@@ -46,7 +48,7 @@ return [
     | a backend status response (HTTP 200) without attempting to proxy to Vite.
     |
     */
-    'backend_only' => (bool) env('FRONTEND_BACKEND_ONLY', false),
+    'backend_only' => filter_var(env('FRONTEND_BACKEND_ONLY', false), FILTER_VALIDATE_BOOLEAN),
 
     /*
     |--------------------------------------------------------------------------
