@@ -4,7 +4,6 @@
     { "src": "/favicon.ico", "headers": { "cache-control": "public, max-age=31536000, immutable" } },
     { "src": "/robots.txt", "headers": { "cache-control": "public, max-age=86400" } },
     { "src": "/(logo-.*|thikana-logo\\.svg|apple-touch-icon\\.png)", "headers": { "cache-control": "public, max-age=31536000, immutable" } },
-    { "src": "/api/server.ts", "status": 200 },
     { "src": "/(.*)", "dest": "/api/server.ts" }
   ]
 }
